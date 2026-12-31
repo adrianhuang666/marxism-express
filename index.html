@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>马原专列</title>
+<meta name="claude:search" content="边玩边学《马克思主义基本原理》的闯关小游戏，火车主题，共八个车站，对应导论到第七章。每站先看概念车票，再玩烧锅炉、扳道岔、换挡、开工厂、合并方块，最后做选择题。有背诵模式、错题本和模拟卷。黄底红日配绿皮车的印刷画风。别名：马原刷题、马克思主义原理复习游戏。">
+<style>
+@font-face{font-family:Plate;src:url(title.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;
+--sky:#ffc726;--deep:#ec9a0a;--far:#ffb717;--near:#f6a60d;--paper:#fff;--soft:#fff1c4;--tick:#ffe1d4;--ink:#1d1a17;--mute:#66573c;--red:#d3301c;
+--green:#14664a;--ok:#14664a;--no:#c2260f;--k:#1d1a17;--w:#fffaf0;--y:#ffc726;--sun:#e2371f;--btn:#1d1a17;--btnt:#fff;--pl:#fff;--pi:#c2260f;
+--or:#fff;}
+@supports (color:light-dark(red,red)){:root{color-scheme:light dark;
+--sky:light-dark(#ffc726,#4b0f0c);--deep:light-dark(#ec9a0a,#2f0706);--far:light-dark(#ffb717,#5e1813);--near:light-dark(#f6a60d,#3f0c0a);
+--paper:light-dark(#fff,#270706);--soft:light-dark(#fff1c4,#40130f);--tick:light-dark(#ffe1d4,#4a1611);--ink:light-dark(#1d1a17,#ffecdb);
+--mute:light-dark(#66573c,#dcae98);--red:light-dark(#d3301c,#ee5137);--green:light-dark(#14664a,#1b7a57);--ok:light-dark(#14664a,#62d6a4);
+--no:light-dark(#c2260f,#ff9079);--k:light-dark(#1d1a17,#150302);--w:light-dark(#fffaf0,#ffecdb);--y:light-dark(#ffc726,#ffcb42);
+--sun:light-dark(#e2371f,#ffcb42);--btn:light-dark(#1d1a17,#ffcb42);--btnt:light-dark(#fff,#270706);--pl:light-dark(#fff,#ffecdb);
+--pi:light-dark(#c2260f,#a3200c);--or:light-dark(#fff,#270706);}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.6 "PingFang SC","HarmonyOS Sans SC",MiSans,"Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.t{font-family:Plate,"PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:400;line-height:1.12;margin:0}
+p,ol,ul,dl,dd{margin:0;padding:0}ol,ul{list-style:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+svg{display:block}
+.wrap{max-width:1080px;margin:auto;padding-inline:16px}.run .wrap,.end .wrap{max-width:620px}
+.pri,.sec{display:block;width:100%;min-height:54px;border-radius:10px;padding:9px 16px;font:400 21px/1.2 Plate,"PingFang SC",sans-serif;text-align:center}
+.pri{background:var(--btn);color:var(--btnt)}.sec{background:var(--paper);box-shadow:inset 0 0 0 2.5px var(--k)}
+.pri:disabled{opacity:.38;cursor:default}
+.panel{background:var(--paper);border:3px solid var(--k);border-radius:12px;padding:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* 首页 */
+.hero{position:relative;overflow:hidden}.hero .wrap{position:absolute;inset:18px 0 auto;pointer-events:none}
+h1{font-size:clamp(56px,16vw,92px);letter-spacing:-.01em}.hero p{font-size:16px;line-height:1.45;font-weight:600;margin-top:4px}.hero br+*{margin-left:-.5em}
+.snd{position:absolute;top:14px;right:12px;min-height:44px;padding:0 12px;font-size:14px;font-weight:600}
+#scene{height:clamp(336px,44vh,400px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}#scene::-webkit-scrollbar{display:none}
+.top{display:grid;gap:12px;margin-top:16px}
+.plate{display:flex;align-items:center;gap:12px;background:var(--pl);color:var(--pi);border:3px solid currentColor;border-radius:8px;padding:8px 12px;box-shadow:0 0 0 3px var(--pl)}
+.plate b{font:400 23px/1.1 Plate,sans-serif;white-space:nowrap}
+.line{flex:1;height:30px;position:relative;background:linear-gradient(currentColor,currentColor) 0 100%/100% 3px no-repeat,repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 11px) 0 100%/100% 9px no-repeat}
+.line svg{position:absolute;bottom:3px;width:44px;left:calc((100% - 44px)*var(--p));transition:left .6s}
+.go{display:grid;gap:1px;min-height:62px}.go small{font:500 14px/1.3 "PingFang SC",system-ui,sans-serif;opacity:.82}
+.home h2{font-size:28px;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stn{position:relative;background:var(--c);color:#fff;border:3px solid var(--k);border-radius:7px;padding:9px 11px 11px;text-align:left;display:block}
+.stn::before{content:"";position:absolute;inset:4px;border:1.5px solid #ffffff8c;border-radius:3px;pointer-events:none}
+.stn svg{width:100%;height:auto}.stn .t{display:block;font-size:22px;margin-top:2px}.stn small{font-size:14px;opacity:.92}
+.dots{display:flex;gap:5px;margin-top:7px}.dots i{width:11px;height:11px;border-radius:50%;border:2px solid #fff}.dots i.on{background:#fff}
+.stamp{position:absolute;top:12px;right:10px;font:400 19px/1 Plate,sans-serif;color:var(--y);border:3px solid;border-radius:50%;width:56px;height:56px;display:grid;place-items:center;transform:rotate(-16deg);background:#00000038}
+.more{display:grid;gap:10px;margin-top:22px}
+.more button{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:var(--paper);border:3px solid var(--k);border-radius:10px;padding:10px 14px}
+.more svg{width:46px}.more .t{font-size:23px;display:block}.more small{font-size:14px;color:var(--mute);line-height:1.4;display:block}.more em{font:400 22px Plate,sans-serif;color:var(--no);white-space:nowrap}
+footer{font-size:14px;line-height:1.7;padding:22px 0 34px;max-width:44em}
+@media(min-width:700px){.top{grid-template-columns:1.5fr 1fr;align-items:center}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.more{grid-template-columns:repeat(3,minmax(0,1fr))}.more button{grid-template-columns:46px minmax(0,1fr)}.more em{grid-column:2;margin-top:-4px}}
+/* 火车和风景 */
+.wh,.puff{transform-box:fill-box;transform-origin:center}
+.wh{animation:spin 1.1s linear infinite}.rod{animation:rod 1.1s linear infinite}.puff{animation:puff 2.6s linear infinite;opacity:0}
+.far{animation:pa 60s linear infinite}.near{animation:pb 24s linear infinite}.pole{animation:pc 6s linear infinite}.slp{animation:pd .5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pa{to{transform:translateX(-400px)}}@keyframes pb{to{transform:translateX(-320px)}}@keyframes pc{to{transform:translateX(-240px)}}@keyframes pd{to{transform:translateX(-22px)}}
+@keyframes puff{0%{transform:translate(0,0) scale(.3);opacity:1}45%{transform:translate(-46px,-22px) scale(1.25);opacity:1}100%{transform:translate(-122px,-38px) scale(.1);opacity:1}}
+@keyframes rod{0%,100%{transform:translate(8px,0)}12.5%{transform:translate(5.7px,5.7px)}25%{transform:translate(0,8px)}37.5%{transform:translate(-5.7px,5.7px)}50%{transform:translate(-8px,0)}62.5%{transform:translate(-5.7px,-5.7px)}75%{transform:translate(0,-8px)}87.5%{transform:translate(5.7px,-5.7px)}}
+.still *{animation-play-state:paused!important}.still .puff{animation:none!important}
+/* 车站页 */
+.station header{background:var(--c);color:#fff;border-bottom:3px solid var(--k)}
+.station header .wrap{display:grid;grid-template-columns:minmax(0,1fr) 42%;gap:8px;align-items:center;padding-block:10px 14px}
+.station header svg{width:100%;max-width:300px;justify-self:end}.station header h2{font-size:clamp(32px,8.6vw,52px);margin-top:2px}.station header p{font-size:16px;margin-top:6px;line-height:1.5}
+.back{min-height:44px;padding-right:14px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.back::before{content:"";width:9px;height:9px;border:solid;border-width:0 0 3px 3px;transform:rotate(45deg)}
+.steps{display:grid;gap:10px;margin:18px 0 34px}
+.steps button{width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:var(--paper);border:3px solid var(--k);border-radius:10px;padding:10px 14px 10px 10px}
+.steps svg{width:52px}.steps .t{font-size:24px;display:block}.steps small{font-size:14px;line-height:1.45;color:var(--mute);display:block}
+.steps em{font:400 17px Plate,sans-serif;color:var(--ok);border:2.5px solid;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;transform:rotate(-12deg)}
+@media(min-width:760px){.steps{grid-template-columns:1fr 1fr}}
+/* 关卡通用 */
+.bar{position:sticky;top:0;z-index:5;background:var(--sky);border-bottom:3px solid var(--k)}
+.bar .wrap{display:flex;align-items:center;gap:8px;min-height:54px}
+.bar .t{font-size:22px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar span{font-size:15px;font-weight:600;white-space:nowrap}
+.bar i{position:absolute;left:0;bottom:-3px;height:3px;background:var(--red);transition:width .3s}
+.stage{padding-block:16px 34px}
+.stage h2{font-size:27px}.ask{font-size:16px;font-weight:600;margin-top:3px}
+.tip{font-size:14px;line-height:1.55;margin-top:6px}
+.q{font-size:20px;line-height:1.5;font-weight:700;text-wrap:pretty}
+.note{font-size:16px;line-height:1.55;min-height:3.1em}
+.say{margin-top:14px;background:var(--paper);border:3px solid var(--s);border-radius:12px;padding:12px 14px 14px;display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 12px;align-items:start}
+.say.ok{--s:var(--ok)}.say.no{--s:var(--no)}.say.hi{--s:var(--k)}
+.say>svg{width:62px}.say .t{font-size:22px;color:var(--s)}.say.hi .t{color:var(--ink)}.say p{font-size:16px;line-height:1.55}.say .pri{grid-column:1/-1;margin-top:10px}
+.lk{font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:40px;padding-right:10px}
+.opts{display:grid;gap:9px;margin-top:14px}
+.opt{display:grid;grid-template-columns:26px minmax(0,1fr);gap:11px;align-items:center;text-align:left;background:var(--soft);border:2.5px solid transparent;border-radius:10px;padding:9px 12px;min-height:52px;font-size:17px;line-height:1.42;width:100%}
+.opt i{width:26px;height:26px;border:2.5px solid var(--ink);border-radius:50%;position:relative}.opt.m i{border-radius:6px}
+.opt.on{border-color:var(--ink)}.opt.on i{background:var(--ink)}
+.opt.yes{border-color:var(--ok)}.opt.yes i{background:var(--ok);border-color:var(--ok)}.opt.yes i::after{content:"";position:absolute;left:7px;top:2px;width:6px;height:12px;border:solid var(--paper);border-width:0 3px 3px 0;transform:rotate(42deg)}
+.opt.bad{border-color:var(--no)}.opt.bad i{background:var(--no);border-color:var(--no)}.opt.bad i::before,.opt.bad i::after{content:"";position:absolute;left:3px;top:9px;width:15px;height:3px;background:var(--paper);transform:rotate(45deg)}.opt.bad i::after{transform:rotate(-45deg)}
+.opt:disabled{cursor:default;color:inherit}
+.kind{display:inline-block;font-size:14px;font-weight:700;background:var(--red);color:var(--or);border-radius:5px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+.asker{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:10px;align-items:end}.asker svg{width:74px;margin-bottom:-12px}.asker+.panel{position:relative}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+/* 车票 */
+.tk{position:relative;background:var(--tick);border:3px solid var(--k);border-radius:10px;padding:14px 16px 16px}
+.tk::after{content:"";position:absolute;right:16px;top:46px;width:22px;height:22px;border-radius:50%;background:var(--hole,var(--sky));border:3px solid var(--k)}
+.tk header{display:flex;justify-content:space-between;font-size:14px;font-weight:600;border-bottom:2px dashed var(--mute);padding-bottom:7px}.tk header em{font-style:normal;color:var(--no);letter-spacing:.06em}
+.tk h3{font-size:30px;margin:12px 34px 8px 0}.tk .s{font-size:17px;line-height:1.6}
+.tk dt{font-size:14px;font-weight:700;color:var(--no);margin-top:12px}.tk dd{line-height:1.65}
+.k{font-weight:700;border-radius:4px}
+.mask .k{background:var(--ink);color:transparent;cursor:pointer;padding:0 2px}.mask .k.see{background:none;color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:4px}
+.deck{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -16px 0;padding:0 16px;scrollbar-width:none;align-items:stretch}.deck::-webkit-scrollbar{display:none}
+.deck .tk{flex:0 0 100%;scroll-snap-align:center;min-height:min(58vh,440px)}
+/* 调度场 */
+.plat{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:end;margin-top:12px;min-height:150px}
+.who svg{width:104px}.who{transition:transform .35s,opacity .35s}.who.in{transform:translateY(44px) scale(.4);opacity:0}.who.shake{animation:sk .35s}
+@keyframes sk{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+.bub{align-self:center;background:var(--paper);border:3px solid var(--k);border-radius:14px 14px 14px 3px;padding:13px 15px;font-size:19px;font-weight:700;line-height:1.5}
+.cars{display:grid;gap:8px;grid-template-columns:repeat(var(--n),minmax(0,1fr));position:relative;padding-bottom:13px;background:linear-gradient(var(--k),var(--k)) 0 100%/100% 4px no-repeat}
+.cars[style*="--n:4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.car{position:relative;background:var(--green);border:3px solid var(--k);border-radius:12px 12px 4px 4px;padding:9px 3px 12px;display:grid;gap:8px;align-content:start;justify-items:center;margin-bottom:9px}
+.car::before{content:"";position:absolute;left:12%;right:12%;bottom:-13px;height:11px;background:radial-gradient(circle at 8px 5px,var(--k) 5.2px,transparent 5.8px) 0 0/16px 11px space no-repeat}
+.car b{background:var(--pl);color:var(--pi);border:2px solid;border-radius:4px;padding:4px 1px;font-size:16px;line-height:1.3;width:calc(100% - 4px);min-height:2.9em;display:grid;place-items:center;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+.car span{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}.car span i{width:13px;height:14px;border-radius:3px;background:#0a3a2a;border:1.5px solid var(--k)}.car span i.on{background:var(--y)}
+.car.yes{box-shadow:0 0 0 2px var(--sky),0 0 0 6px var(--ok);z-index:1}.car.bad{opacity:.5}.car:disabled{cursor:default}
+.strip{overflow-x:auto;margin:14px -16px 0;padding:0 16px;scrollbar-width:none;border-bottom:4px solid var(--k)}.strip::-webkit-scrollbar{display:none}
+.strip ol{display:flex;align-items:flex-end;width:max-content;min-width:100%}
+.strip li{flex:none;width:124px;min-height:74px;background:var(--green);color:#fff;border:3px solid var(--k);border-radius:10px 10px 3px 3px;margin:0 0 6px 7px;padding:7px 8px;font-size:15px;line-height:1.35;font-weight:600;display:grid;align-content:center;animation:hook .4s}
+.strip li:first-child{all:unset;flex:none;width:170px}@keyframes hook{from{transform:translateX(60px);opacity:0}}
+.pool{display:grid;gap:9px;margin-top:16px}.pool button{background:var(--paper);border:3px solid var(--k);border-radius:10px;padding:11px 14px;min-height:52px;font-size:17px;font-weight:600;text-align:left;line-height:1.4}
+.pool button.shake{animation:sk .35s;border-color:var(--no)}
+.tl{margin-top:14px;display:grid}.tl li{position:relative;padding:0 0 13px 26px;line-height:1.45}.tl li::before{content:"";position:absolute;left:4px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--red)}.tl li:not(:last-child)::after{content:"";position:absolute;left:8.5px;top:19px;bottom:-7px;width:3px;background:var(--red)}
+.tl b{display:block;font-size:17px}.tl span{font-size:15px;color:var(--mute)}
+/* 岔路口 */
+.way{position:relative;margin-top:14px}.boards{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1}
+.board{background:var(--paper);border:3px solid var(--k);border-radius:8px;padding:12px 10px;min-height:92px;font-size:18px;font-weight:700;line-height:1.4;display:grid;place-items:center;text-align:center;text-wrap:balance}
+.board.yes{border-color:var(--ok);box-shadow:0 0 0 3px var(--ok)}.board.bad{border-color:var(--no);box-shadow:0 0 0 3px var(--no)}.board:disabled{cursor:default}
+.way svg{width:100%;height:auto;margin-top:-4px}
+/* 结算 */
+.stub{position:relative;background:var(--tick);border:3px solid var(--k);border-radius:10px;padding:16px;margin-top:26px}
+.stub .t{font-size:34px;margin:10px 0 2px}.stub p{font-size:17px;line-height:1.45;max-width:calc(100% - 92px)}.stub header{display:flex;justify-content:space-between;font-size:14px;font-weight:600;border-bottom:2px dashed var(--mute);padding-bottom:7px}
+.holes{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;max-width:calc(100% - 96px)}.holes i{width:17px;height:17px;border-radius:50%;border:2.5px solid var(--ink)}.holes i.on{background:var(--ink)}
+.seal{position:absolute;right:16px;bottom:16px;width:80px;height:80px;border:4px solid;border-radius:50%;color:var(--no);display:grid;place-items:center;font:400 26px/1 Plate,sans-serif;transform:rotate(-14deg);animation:seal .35s .15s both}@keyframes seal{from{transform:rotate(-14deg) scale(2);opacity:0}}
+.btns{display:grid;gap:10px;margin-top:16px}.chbar{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px;padding:5px 0}.chbar u{height:14px;background:var(--soft);border-radius:3px;display:block;overflow:hidden}.chbar u i{display:block;height:100%;background:var(--ok)}.chbar b{text-align:right}
+/* 车票夹 */
+.tools{display:grid;gap:10px;margin:14px 0 4px}input{font:inherit;width:100%;min-height:50px;border:3px solid var(--k);border-radius:10px;background:var(--paper);color:var(--ink);padding:0 14px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;background:var(--paper);border:3px solid var(--k);border-radius:10px;padding:8px 14px;text-align:left;font-weight:600}
+.sw i{flex:none;width:48px;height:28px;border-radius:14px;background:var(--mute);position:relative;transition:background .2s}.sw i::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;left:3px;top:3px;background:var(--paper);transition:transform .2s}.sw[aria-pressed=true] i{background:var(--ok)}.sw[aria-pressed=true] i::after{transform:translateX(20px)}
+.book{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}.wallet h2{font-size:27px;margin:26px 0 12px}
+@media(min-width:700px){.tools{grid-template-columns:1fr 1fr}}
+dialog{border:0;padding:0;background:none;color:inherit;width:min(94vw,480px);max-height:88vh;overflow:auto}dialog::backdrop{background:#000a}dialog .tk{--hole:var(--paper)}dialog .pri{margin-top:10px}
+/* 五个机关 */
+.box{background:var(--paper);border:3px solid var(--k);border-radius:12px;overflow:hidden;margin-top:12px}.box svg{width:100%;height:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.two>div{background:var(--paper);border:3px solid var(--k);border-radius:10px;padding:7px 14px 9px}.two small{font-size:14px;font-weight:600;color:var(--mute)}.two b{display:block;font:400 30px/1.1 Plate,sans-serif}
+.gauge{position:relative;height:30px;border:3px solid var(--k);border-radius:8px;background:var(--paper);margin:34px 0 28px}
+.gauge .z{position:absolute;inset-block:0;background:var(--green);transition:left .25s,width .25s}.gauge .z.h{background:repeating-linear-gradient(45deg,var(--y) 0 6px,var(--green) 6px 12px)}
+.gauge .pt{position:absolute;top:-24px;width:0;height:0;border:11px solid transparent;border-top:18px solid var(--red);margin-left:-11px}.gauge .pt::after{content:"";position:absolute;left:-2px;top:-3px;width:4px;height:32px;background:var(--red)}
+.gauge span{position:absolute;top:32px;font-size:14px;font-weight:600;white-space:nowrap;transform:translateX(-50%)}
+.road{height:10px;border-radius:5px;background:var(--paper);border:2.5px solid var(--k);overflow:hidden;margin-top:6px}.road i{display:block;height:100%;background:var(--red)}
+.big{min-height:62px;border-radius:12px;background:var(--red);color:var(--or);border:3px solid var(--k);font:400 23px/1.15 Plate,sans-serif;box-shadow:0 5px 0 var(--k);width:100%;margin-top:12px;padding:8px 10px}.big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--k)}.big.b{background:var(--green);color:#fff}.big:disabled{opacity:.42}
+.pair .big{margin-top:0}
+.sig{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:center;padding:10px 14px}.sig>svg{width:118px}.sig .lab{font-size:19px;font-weight:700;line-height:1.5}
+.sig .note{min-height:1.6em;line-height:1.45}.sw2{width:100%!important;max-width:190px;margin:4px 0;--g:var(--paper)}.sw2 #tk{transition:transform .22s linear}
+.dark{background:#1b1220;color:#ffecdb}.dark .sw2{--g:#1b1220}
+.log{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:7px;margin-top:8px}.log li{display:flex;align-items:center;gap:7px;background:var(--paper);border:2.5px solid var(--k);border-radius:8px;padding:5px 9px;font-size:15px;font-weight:600}.log li.bad{border-color:var(--no);background:var(--soft)}
+.log i{flex:none;width:22px;height:22px;border:2.5px solid var(--ink);display:grid;place-items:center}.log i.c{border-radius:50%}.log i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--fill);border:1.5px solid var(--ink)}.log b{margin-left:auto;color:var(--no)}
+.lt{font-size:15px;font-weight:700;margin-top:16px}
+.chips{display:grid;gap:8px;margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}.chips button{min-height:48px;background:var(--soft);border:2.5px solid transparent;border-radius:9px;font-size:16px;font-weight:600;padding:6px 8px;line-height:1.35}.chips button.on{border-color:var(--ink);background:var(--y);color:#1d1a17}
+.day{display:flex;height:58px;border:3px solid var(--k);border-radius:8px;overflow:hidden;margin-top:8px;background:var(--paper)}.day i{flex:1;border-right:1.5px solid #0006;background:var(--y)}.day i.s{background:var(--red)}.day i:last-child{border:0}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;font-weight:600;margin-top:8px}.key span::before{content:"";display:inline-block;width:13px;height:13px;border:2px solid var(--k);background:var(--c);margin-right:6px;vertical-align:-1px}
+.eq{font-size:17px;font-weight:600;margin-top:10px;line-height:1.5}.eq b{font:400 31px/1 Plate,sans-serif;color:var(--no);vertical-align:-3px}
+.stp{display:grid;grid-template-columns:minmax(0,1fr) 48px 4.3em 48px;align-items:center;gap:6px;margin-top:10px;font-weight:600;font-size:16px;line-height:1.3}.stp button{width:48px;height:48px;border-radius:10px;border:3px solid var(--k);background:var(--soft);font-size:24px;line-height:1}.stp button:disabled{opacity:.32}.stp b{text-align:center;font-size:17px;line-height:1.2}.stp small{display:block;font-size:13px;color:var(--no)}
+.brd{position:relative;aspect-ratio:1;max-width:min(100%,46vh,420px);margin:12px auto 0;background:var(--k);border-radius:12px;padding:6px;touch-action:none}
+.brd .cell,.brd .tile{position:absolute;width:calc((100% - 12px)/4);height:calc((100% - 12px)/4);padding:3px}.brd .cell::before{content:"";display:block;height:100%;border-radius:8px;background:#ffffff1c}
+.brd .tile{transition:left .13s,top .13s}.brd .tile b{height:100%;border-radius:8px;display:grid;place-items:center;text-align:center;font:400 clamp(17px,5vw,23px)/1.12 Plate,sans-serif;background:var(--b);color:var(--f)}.brd .tile.pop b{animation:pop .2s}.brd .tile.new b{animation:nw .18s}@keyframes pop{50%{transform:scale(1.14)}}@keyframes nw{from{transform:scale(.2)}}
+.ladder{display:flex;gap:4px;margin-top:10px}.ladder i{flex:1;height:9px;border-radius:3px;border:2px solid var(--k);background:var(--paper)}.ladder i.on{background:var(--red)}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.pad button{min-height:46px;background:var(--paper);border:3px solid var(--k);border-radius:9px;font-weight:700;font-size:16px}
+</style>
+<div id="app" class="home"><section class="hero"><div id="scene"></div><div class="wrap"><h1>马原专列</h1><p>边玩边学<br>《马克思主义基本原理》</p></div></section></div>
+<dialog id="dlg" aria-label="车票"></dialog>
+<script src="content.js"></script>
+<script>
+{
+/* 工具 */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rich = s => esc(s).replace(/\*([^*]+)\*/g, '<b class="k">$1</b>');
+const rnd = n => Math.floor(Math.random() * n);
+const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const V = n => `var(--${n})`;
+const flat = s => s.replaceAll('|', ''), wbr = s => esc(s).replaceAll('|', '<wbr>');
+
+/* 进度，存在这台设备的浏览器里 */
+const KEY = 'mayuan-train-v1';
+const S = { done: {}, wrong: [], best: {}, snd: 0 };
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+
+/* 把所有题统一成一种格式，错题本和模拟卷都从这里取 */
+const BANK = {}, CARD = {};
+STATIONS.forEach((s, c) => {
+  s.cards.forEach(([id, n, a, e, p]) => CARD[id] = { id, n, a, e, p, c });
+  s.quiz.forEach(([t, q, o, a, x, k], i) => BANK[`q${c}-${i}`] = { t, q, o, a: [].concat(a), x, k, c });
+  s.fork.forEach(([q, r, w, x, k], i) => BANK[`f${c}-${i}`] = { t: 's', q, o: [r, w], a: [0], x, k, c });
+  s.yard.forEach((r, j) => r.cats && r.items.forEach((it, i) => BANK[`y${c}-${j}-${i}`] = { t: 's', q: `“${it[0]}”，${r.ask}`, o: r.cats.map(flat), a: [it[1]], x: it[2], k: it[3] || r.k, c, fix: 1 }));
+});
+S.wrong = S.wrong.filter(id => BANK[id]);
+const miss = id => { if (!S.wrong.includes(id)) { S.wrong.push(id); save(); } };
+
+/* 关卡顺序 */
+const NAME = { learn: '领车票', yard: '调度场', fork: '岔路口', quiz: '查票' };
+const steps = c => ['learn', ...(STATIONS[c].play ? ['play'] : []), 'yard', 'fork', 'quiz'];
+const nm = (c, s) => s === 'play' ? STATIONS[c].play.name : NAME[s];
+const did = (c, s) => !!S.done[c + s];
+const full = c => steps(c).every(s => did(c, s));
+const after = (c, s) => { const a = steps(c), i = a.indexOf(s); return i < a.length - 1 ? [c, a[i + 1]] : c < STATIONS.length - 1 ? [c + 1, 'learn'] : null; };
+const upNext = () => { for (let c = 0; c < STATIONS.length; c++) for (const s of steps(c)) if (!did(c, s)) return [c, s]; return null; };
+const hue = c => V(['red', 'green', 'green', 'red', 'red', 'green', 'green', 'red'][c]);
+
+/* 声音，默认关 */
+let AC;
+const tone = (f, at, len, type = 'triangle', v = .07, to = f) => { if (!S.snd) return; try { AC ??= new AudioContext(); AC.resume(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + at; o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.linearRampToValueAtTime(to, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .02); g.gain.linearRampToValueAtTime(0, t + len); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + len); } catch {} };
+const good = () => { tone(660, 0, .1); tone(880, .09, .16); }, wrong = () => tone(170, 0, .25, 'sawtooth', .04, 110), tick = () => tone(230, 0, .05, 'square', .025);
+const toot = () => [0, .42].forEach((t, i) => [370, 466, 554].forEach(f => tone(f, t, i ? .9 : .3, 'sawtooth', .022)));
+
+/* 画：火车、小马、乘客、火花 */
+const wheel = (x, y, r, f = 'red') => `<g class="wh"><circle cx="${x}" cy="${y}" r="${r}" fill="${V(f)}" stroke="${V('k')}" stroke-width="2.6"/><path d="M${x - r + 3} ${y}H${x + r - 3}M${x} ${y - r + 3}V${y + r - 3}M${x - r * .6} ${y - r * .6}L${x + r * .6} ${y + r * .6}M${x + r * .6} ${y - r * .6}L${x - r * .6} ${y + r * .6}" stroke="${V('k')}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r * .27}" fill="${V('w')}"/></g>`;
+const head = m => `<path d="M33 31L22 7Q36 9 44 23ZM67 31L78 7Q64 9 56 23Z" fill="#b5622c"/><path d="M34 38C34 22 66 22 66 38L64 66C64 87 36 87 36 66Z" fill="#b5622c"/><path d="M36 66C37 57 63 57 64 66C67 89 33 89 36 66Z" fill="#efc79e"/><ellipse cx="44" cy="69" rx="2.3" ry="3.2" fill="#5a2c12"/><ellipse cx="56" cy="69" rx="2.3" ry="3.2" fill="#5a2c12"/><path d="M45 30C43 41 48 45 52 50C54 43 59 38 55 30Z" fill="#3a1f10"/>${
+  m === 'happy' ? '<path d="M36 49Q41 43 46 49M54 49Q59 43 64 49M43 77Q50 84 57 77" fill="none" stroke="#2a150a" stroke-width="3" stroke-linecap="round"/>'
+  : m === 'oops' ? '<circle cx="41" cy="48" r="6" fill="#fff"/><circle cx="59" cy="48" r="6" fill="#fff"/><circle cx="41" cy="49" r="2.6" fill="#2a150a"/><circle cx="59" cy="49" r="2.6" fill="#2a150a"/><ellipse cx="50" cy="79" rx="4.5" ry="3.6" fill="#5a2c12"/>'
+  : '<circle cx="41" cy="48" r="3.8" fill="#2a150a"/><circle cx="59" cy="48" r="3.8" fill="#2a150a"/><circle cx="42.4" cy="46.6" r="1.3" fill="#fff"/><circle cx="60.4" cy="46.6" r="1.3" fill="#fff"/><path d="M44 78Q50 81 56 78" fill="none" stroke="#5a2c12" stroke-width="2.4" stroke-linecap="round"/>'}
+  <path d="M27 27C28 9 72 9 73 27Z" fill="${V('green')}"/><path d="M27 24H73V31H27Z" fill="${V('red')}"/><path d="M24 32Q50 43 76 32L73 29H27Z" fill="${V('k')}"/><circle cx="50" cy="18" r="4.2" fill="${V('y')}"/>`;
+const pony = m => `<svg viewBox="0 0 100 112" aria-hidden="true"><path d="M10 112C10 91 28 82 50 82S90 91 90 112Z" fill="${V('green')}"/><path d="M35 86L50 100L65 86L59 78H41Z" fill="${V('red')}"/><circle cx="50" cy="107" r="2.8" fill="${V('y')}"/>${head(m)}</svg>`;
+const engine = (o = {}) => `${o.solo ? '' : `<g transform="translate(-66 0)"><path d="M4 42C12 28 22 34 30 27C40 22 54 30 60 42Z" fill="#4a4037"/><path d="M2 42H62V84H2Z" fill="${V('k')}"/><path d="M2 70H62" stroke="${V('red')}" stroke-width="5"/><path d="M60 86H72" stroke="${V('k')}" stroke-width="5"/>${wheel(17, 90, 10)}${wheel(46, 90, 10)}</g>`}
+  <path d="M2 80H158" stroke="${V('k')}" stroke-width="10"/><path d="M42 34H146Q157 34 157 45V57Q157 68 146 68H42Z" fill="${V('k')}"/><path d="M134 34H146Q157 34 157 45V57Q157 68 146 68H134Z" fill="#4a4037"/><path d="M60 35V67M84 35V67M112 35V67" stroke="${V('y')}" stroke-width="2.6"/>
+  <path d="M127 34L124 12H142L139 34Z" fill="${V('k')}"/><g stroke="${V('k')}" stroke-width="2.4" stroke-linejoin="round"><path d="M119 6H147V13H119Z" fill="${V('red')}"/><path d="M89 35V26Q89 17 98 17Q107 17 107 26V35Z" fill="${V('y')}"/></g><path d="M66 34V28Q66 23 72 23Q78 23 78 28V34Z" fill="#4a4037"/>
+  <path d="M4 20H47V78H4Z" fill="${V('k')}"/><path d="M-5 22Q22 6 53 19V25H-5Z" fill="${V('red')}" stroke="${V('k')}" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 30H39V54H12Z" fill="${V('y')}"/><g transform="translate(12.5 27.5) scale(.265)">${head('happy')}</g><path d="M12 54H39" stroke="${V('red')}" stroke-width="3"/>
+  <path d="M42 71H160" stroke="${V('red')}" stroke-width="5"/><path d="M42 75H160" stroke="${V('w')}" stroke-width="1.6"/><path d="M136 78H158V89H136Z" fill="#4a4037"/><path d="M158 79L175 99H152Z" fill="${V('red')}"/><path d="M146 21H157V33H146Z" fill="${V('k')}"/><circle cx="157" cy="27" r="5.2" fill="${V('y')}" stroke="${V('k')}" stroke-width="2"/>
+  ${wheel(56, 84, 16)}${wheel(90, 84, 16)}${wheel(124, 84, 16)}${wheel(149, 91, 9)}<g class="rod"><path d="M56 84H124" stroke="${V('w')}" stroke-width="4.5" stroke-linecap="round"/></g>${o.cut || ''}
+  ${o.dry ? '' : [0, .65, 1.3, 1.95].map((d, i) => `<circle class="puff" cx="133" cy="${-6 - i % 2 * 5}" r="${14 + i % 3 * 3}" fill="${V('w')}" style="animation-delay:-${d}s"/>`).join('')}`;
+const coach = i => `<path d="M8 33Q9 24 20 24H112Q123 24 124 33Z" fill="${V('k')}"/><path d="M4 41Q4 32 13 32H119Q128 32 128 41V84H4Z" fill="${V('green')}"/><path d="M4 66H128" stroke="${V('y')}" stroke-width="4.5"/>${[14, 36, 58, 80, 102].map((x, j) => `<path d="M${x} 41H${x + 16}V59H${x}Z" fill="${V('w')}"/>${(i + j) % 3 ? `<circle cx="${x + 8}" cy="53" r="5" fill="${['#b5622c', '#2a211b', '#8c3b1c'][(i + j) % 3]}"/><path d="M${x + 2} 59Q${x + 8} 52 ${x + 14} 59Z" fill="${V('red')}"/>` : ''}`).join('')}<path d="M44 71H88V80H44Z" fill="${V('w')}" stroke="${V('red')}" stroke-width="2"/><path d="M4 86H140" stroke="${V('k')}" stroke-width="5"/>${wheel(24, 91, 9, 'k')}${wheel(44, 91, 9, 'k')}${wheel(88, 91, 9, 'k')}${wheel(108, 91, 9, 'k')}`;
+const rep = (n, w, f) => Array.from({ length: n }, (_, i) => `<g transform="translate(${i * w} 0)">${f}</g>`).join('');
+function scene(W, H, n, cls = '', near = W < 760) {
+  const g = H - 40, x = near ? W - 194 : Math.min(W - 230, W / 2 + 420), y = Math.max(g - 106, 96);
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="${cls}" aria-hidden="true"><defs><pattern id="dot" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="2.7" fill="${V('sky')}"/></pattern></defs>
+  <circle cx="${x + 66}" cy="${y}" r="90" fill="${V('sun')}"/><path d="M${x - 23.700} ${y + 6}A90 90 0 0 0 ${x + 155.700} ${y + 6}Z" fill="url(#dot)"/>
+  <g class="far">${rep(Math.ceil(W / 400) + 2, 400, `<path d="M0 ${g - 34}C46 ${g - 78} 104 ${g - 84} 160 ${g - 52}C206 ${g - 26} 262 ${g - 72} 312 ${g - 70}C356 ${g - 66} 376 ${g - 46} 400 ${g - 34}V${g}H0Z" fill="${V('far')}"/>`)}</g>
+  <g class="near">${rep(Math.ceil(W / 320) + 2, 320, `<path d="M0 ${g - 10}C60 ${g - 46} 120 ${g - 40} 170 ${g - 18}C220 ${g} 270 ${g - 34} 320 ${g - 10}V${g}H0Z" fill="${V('near')}"/>`)}</g>
+  <g class="pole">${rep(Math.ceil(W / 240) + 2, 240, `<path d="M30 ${g}V${g - 128}M16 ${g - 118}H44M20 ${g - 108}H40" stroke="${V('k')}" stroke-width="3.4"/><path d="M30 ${g - 118}Q150 ${g - 96} 270 ${g - 118}M30 ${g - 108}Q150 ${g - 86} 270 ${g - 108}" fill="none" stroke="${V('k')}" stroke-width="1.3"/>`)}</g>
+  <path d="M0 ${g}H${W}V${H}H0Z" fill="${V('deep')}"/><g class="slp"><path d="M0 ${g + 8}H${W + 40}" stroke="${V('k')}" stroke-width="7" stroke-dasharray="11 11"/></g><path d="M0 ${g + 2}H${W}" stroke="${V('k')}" stroke-width="4"/>
+  ${Array.from({ length: n }, (_, i) => `<g transform="translate(${x - 66 - 138 * (i + 1)} ${g - 100})">${coach(i)}</g>`).join('')}<g transform="translate(${x} ${g - 100})">${engine()}</g></svg>`;
+}
+const face = `<circle r="21" fill="${V('k')}"/><circle r="15" fill="#4a4037" stroke="${V('red')}" stroke-width="4"/><circle r="6" fill="${V('y')}"/><path d="M-20 16H20L14 27H-14Z" fill="${V('red')}" stroke="${V('k')}" stroke-width="2.5"/>`;
+const man = i => {
+  const c = ['#d3301c', '#2c4a78', '#2b8292', '#7a3b1d', '#c9760a', '#5b3a6b'][i % 6], sk = ['#f7cfa6', '#e8b083', '#f3c39a'][i % 3], h = ['#2a211b', '#5a3216', '#8b8177'][(i >> 1) % 3], k = V('k');
+  const top = [
+    `<path d="M26 42C24 18 76 18 74 42Z" fill="#2c4a78"/><path d="M56 40H84Q84 46 74 46H56Z" fill="#1c3154"/>`,
+    `<path d="M33 10H67V34H33Z" fill="${k}"/><path d="M20 32H80V38H20Z" fill="${k}"/><path d="M33 26H67V32H33Z" fill="#d3301c"/>`,
+    `<circle cx="50" cy="16" r="10" fill="${h}"/><path d="M27 48C22 18 78 18 73 48C68 34 32 34 27 48Z" fill="${h}"/>`,
+    `<path d="M27 42C24 16 76 16 73 42L66 31L55 38L43 30L34 41Z" fill="${h}"/><g fill="none" stroke="${k}" stroke-width="2.4"><circle cx="41" cy="48" r="7.5"/><circle cx="59" cy="48" r="7.5"/><path d="M48.500 48H51.500"/></g>`,
+    `<path d="M23 58C16 12 84 12 77 58C76 34 24 34 23 58Z" fill="#d3301c"/><path d="M42 69L50 76L58 69L62 80H38Z" fill="#d3301c"/>`,
+    `<path d="M25 40C24 15 76 15 75 40Z" fill="#d3301c"/><path d="M19 37H81V44H19Z" fill="#a3200c"/><path d="M42 18H58V37H42Z" fill="#fffaf0"/>`,
+    `<path d="M28 34C20 20 62 8 78 26C80 34 60 34 28 34Z" fill="#14664a"/><path d="M29 44C28 34 34 32 38 34M71 44C72 36 68 33 64 34" stroke="${h}" stroke-width="5" fill="none"/>`][i % 7];
+  return `<svg viewBox="0 0 100 124" aria-hidden="true"><path d="M16 124C13 88 31 72 50 72S87 88 84 124Z" fill="${c}"/><path d="M39 73L50 87L61 73Z" fill="#fffaf0"/><circle cx="50" cy="48" r="23" fill="${sk}"/><circle cx="37" cy="56" r="3.6" fill="#ee8f73" opacity=".7"/><circle cx="63" cy="56" r="3.6" fill="#ee8f73" opacity=".7"/><circle cx="41.500" cy="48" r="2.7" fill="#2a150a"/><circle cx="58.500" cy="48" r="2.7" fill="#2a150a"/><path d="M44 59Q50 64 56 59" fill="none" stroke="#2a150a" stroke-width="2.4" stroke-linecap="round"/>${top}<g transform="rotate(-14 78 104)"><path d="M62 94H94V112H62Z" fill="#ffe1d4" stroke="#1d1a17" stroke-width="2.4"/><circle cx="87" cy="103" r="3" fill="#1d1a17"/><path d="M67 100H80M67 106H77" stroke="#d3301c" stroke-width="2.4"/></g><circle cx="66" cy="106" r="6" fill="${sk}"/></svg>`;
+};
+/* 火花：先铺颜色，再把黑线错开一点压上去，像老式套色印刷 */
+const ink = (parts, extra = '', dx = 2.2, dy = -1.8) => `<svg viewBox="0 0 140 96" aria-hidden="true">${parts.map(([d, f]) => `<path d="${d}" fill="${f}"/>`).join('')}<g transform="translate(${dx} ${dy})" fill="none" stroke="${V('k')}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${parts.map(([d]) => `<path d="${d}"/>`).join('')}${extra}</g></svg>`;
+const cir = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+const ART = {
+  book: () => ink([['M70 44C56 34 36 34 18 41V85C36 78 56 78 70 88Z', V('w')], ['M70 44C84 34 104 34 122 41V85C104 78 84 78 70 88Z', V('w')], ['M70 2L75 15L88 19L75 24L70 37L65 24L52 19L65 15Z', V('y')]], '<path d="M28 50C38 47 50 47 60 51M28 60C38 57 50 57 60 61M28 70C38 67 50 67 60 71M80 51C90 47 102 47 112 50M80 61C90 57 102 57 112 60M80 71C90 67 102 67 112 70M36 14L42 18M104 14L98 18M36 27L43 25M104 27L97 25"/>'),
+  kettle: () => ink([['M40 50C34 80 44 88 68 88S102 80 96 50C90 40 46 40 40 50Z', V('y')], ['M94 58L114 42L122 48L99 76Z', V('y')], ['M52 43C54 34 82 34 84 43Z', V('red')], [cir(68, 31, 4), V('w')]], '<path d="M44 46C34 8 102 8 92 46M46 66H90"/><path d="M122 36C114 30 130 24 122 16M132 40C126 34 140 28 133 20" stroke="var(--w)" stroke-width="4"/>'),
+  pear: () => ink([['M70 18C82 18 86 27 87 37A8.500 8.500 0 0 0 88 53A8.500 8.500 0 0 0 93 68A8 8 0 0 0 97 77C86 91 50 90 42 74C34 60 40 48 53 39C54 28 58 18 70 18Z', V('y')], ['M73 14C84 2 100 6 106 14C96 22 82 22 73 14Z', V('w')]], '<path d="M70 18C69 10 66 6 62 3M54 56C50 62 50 68 53 73M108 48L118 43M110 60H121M108 72L117 77"/>'),
+  tower: () => ink([['M14 68H126V90H14Z', V('k')], ['M28 42H112V68H28Z', V('y')], ['M22 42L70 12L118 42Z', V('w')], ['M70 0L90 5L70 10Z', V('y')]], '<path d="M70 12V-1M40 68V50H52V68M64 68V50H76V68M88 68V50H100V68"/><g stroke="var(--w)"><path d="M26 79H46M60 79H80M94 79H114"/></g>'),
+  clock: () => ink([[cir(70, 52, 37), V('w')], ['M70 52V18A34 34 0 0 1 70 86Z', V('y')], ['M36 22A15 15 0 0 1 58 10L42 28Z', V('green')], ['M104 22A15 15 0 0 0 82 10L98 28Z', V('green')]], '<path d="M70 52V28M70 52L86 60M70 19V22M70 82V85M37 52H40M100 52H103M46 82L40 91M94 82L100 91" stroke-width="3.4"/>'),
+  fish: () => ink([['M24 50C38 18 78 10 106 34L88 50L108 62C82 90 40 84 24 50Z', V('y')], ['M27 50L4 28V74Z', V('y')], ['M112 48C117 39 128 40 134 48C128 56 117 57 112 48Z', V('w')], ['M113 48L104 42V54Z', V('w')]], '<path d="M50 34C44 44 44 56 50 66M60 44C64 50 60 58 54 60"/><circle cx="80" cy="33" r="4"/><circle cx="127" cy="46" r=".6"/><path d="M8 40L18 46M8 62L18 56"/>'),
+  ship: () => ink([['M22 62H118L104 82H38Z', V('red')], ['M66 10V56H32C50 46 60 30 66 10Z', V('w')], ['M74 16V56H106C100 40 88 26 74 16Z', V('y')], ['M70 2L88 6L70 11Z', V('red')]], '<path d="M70 62V1M30 69H112"/><g stroke="var(--w)" stroke-width="3.6"><path d="M4 90C14 82 24 82 34 90S54 98 64 90S84 82 94 90S114 98 124 90"/></g>'),
+  sun: () => ink([['M36 58A34 34 0 0 1 104 58Z', V('y')], ['M0 58H140V96H0Z', V('k')], ['M66 58H74L104 96H36Z', V('green')]], '<path d="M70 16V6M44 26L36 17M96 26L104 17M28 46L16 42M112 46L124 42" stroke="var(--y)" stroke-width="4"/><g stroke="var(--w)" stroke-width="3"><path d="M66 60L38 97M74 60L102 97M63 66H77M57 74H83M49 85H91"/></g>', 0, 0)
+};
+const ICON = {
+  learn: `<svg viewBox="0 0 60 60" aria-hidden="true"><g transform="rotate(-10 30 30)"><path d="M6 17H54V43H6Z" fill="${V('tick')}" stroke="${V('k')}" stroke-width="3"/><circle cx="45" cy="30" r="4.500" fill="${V('k')}"/><path d="M13 25H33M13 32H36M13 38H28" stroke="${V('red')}" stroke-width="3"/></g></svg>`,
+  play: `<svg viewBox="0 0 60 60" aria-hidden="true">${wheel(30, 30, 24)}</svg>`.replace('class="wh"', ''),
+  yard: `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M5 20Q5 13 12 13H48Q55 13 55 20V43H5Z" fill="${V('green')}" stroke="${V('k')}" stroke-width="3"/><path d="M12 21H21V30H12ZM26 21H35V30H26ZM40 21H49V30H40Z" fill="${V('w')}"/><path d="M5 37H55" stroke="${V('y')}" stroke-width="3"/><circle cx="17" cy="48" r="6" fill="${V('k')}"/><circle cx="43" cy="48" r="6" fill="${V('k')}"/></svg>`,
+  fork: `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 57V38C30 24 12 26 12 5M30 38C30 24 48 26 48 5" fill="none" stroke="${V('ink')}" stroke-width="5"/><circle cx="30" cy="46" r="9" fill="${V('red')}" stroke="${V('k')}" stroke-width="3"/></svg>`,
+  quiz: `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10 8H42V52H10Z" fill="${V('tick')}" stroke="${V('k')}" stroke-width="3"/><path d="M17 19H35M17 28H30M17 37H33" stroke="${V('k')}" stroke-width="3"/><path d="M31 41L39 49L55 27" fill="none" stroke="${V('red')}" stroke-width="6"/></svg>`,
+  lost: `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 19V12H39V19" fill="none" stroke="${V('ink')}" stroke-width="4"/><path d="M6 19H54V50H6Z" fill="#b5622c" stroke="${V('k')}" stroke-width="3"/><path d="M17 19V50M43 19V50" stroke="${V('y')}" stroke-width="4"/><path d="M26 30H34V38H26Z" fill="${V('w')}" stroke="${V('k')}" stroke-width="2"/></svg>`
+};
+
+/* 页面切换 */
+const app = $('#app'), dlg = $('#dlg');
+let halt = null, here = { v: 'home', a: '' };
+const VIEW = {}, SIM = {};
+function show(v, a = '') { halt?.(); halt = null; here = { v, a }; app.className = v; VIEW[v](a); scrollTo(0, 0); }
+const bar = (title, right, back, pct = 0) => `<div class="bar"><div class="wrap"><button class="back" data-go="${back}" aria-label="返回"></button><div class="t">${title}</div><span id="cnt">${right}</span></div><i id="pct" style="width:${pct}%"></i></div>`;
+const prog = (i, n) => { $('#cnt').textContent = `${Math.min(i + 1, n)} / ${n}`; $('#pct').style.width = `${i / n * 100}%`; };
+const ticket = (d, tag = 'article') => `<${tag} class="tk" data-id="${d.id}"><header><span>${STATIONS[d.c].no}车票</span><em>No.0${d.c}0${d.id.charCodeAt(1) - 96}</em></header><h3>${esc(d.n)}</h3><p class="s">${rich(d.a)}</p><dl><dt>举例</dt><dd>${rich(d.e)}</dd><dt>考点</dt><dd>${rich(d.p)}</dd></dl></${tag}>`;
+const seeCard = k => k ? `<button class="lk" data-card="${k}">看车票：${esc(CARD[k].n)}</button>` : '';
+function say(kind, head, text, btn, fn, k) {
+  const el = $('#say'); el.innerHTML = `<div class="say ${kind}" role="status">${pony(kind === 'ok' ? 'happy' : kind === 'no' ? 'oops' : '')}<div><div class="t">${head}</div><p>${text}</p>${seeCard(k)}</div><button class="pri next">${btn}</button></div>`;
+  const b = $('.next', el); b.onclick = () => { b.onclick = null; el.innerHTML = ''; fn(); };
+  el.firstChild.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+}
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { const [v, ...a] = g.dataset.go.split(':'); tick(); return show(v, a.join(':')); }
+  const c = e.target.closest('[data-card]'); if (c) { dlg.innerHTML = ticket(CARD[c.dataset.card]) + '<button class="pri" data-x>看好了</button>'; dlg.showModal(); return; }
+  if (e.target.closest('[data-x]') || e.target === dlg) return dlg.close();
+  const k = e.target.closest('.mask .k'); if (k) k.classList.toggle('see');
+});
+addEventListener('keydown', e => {
+  if (e.target.matches('input') || dlg.open) return;
+  if (e.key === 'Enter' && !e.target.closest('button,a,.k')) { const b = $('.next') || $('#cut:not(:disabled)'); if (b) { e.preventDefault(); b.click(); } }
+  if (/^[1-4]$/.test(e.key)) $$('.opt,.car,.board')[e.key - 1]?.click();
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.mask .k')) { e.preventDefault(); e.target.click(); }
+});
+
+/* 首页 */
+let sceneRO;
+/* 手机上装不下整列火车，就画宽一点，左右滑着看 */
+function drawScene(n, tour) {
+  const el = $('#scene'); if (!el) return; const w = el.clientWidth, H = el.clientHeight; if (!w || el.dataset.w === `${w}x${H}`) return; el.dataset.w = `${w}x${H}`;
+  const near = w < 760; el.innerHTML = scene(near ? Math.max(w, 232 + 138 * n) : w, H, n, '', near); el.scrollLeft = tour ? 0 : el.scrollWidth;
+  if (tour) { const h = setTimeout(() => el.isConnected && el.scrollTo({ left: el.scrollWidth, behavior: calm ? 'auto' : 'smooth' }), 1300); halt = () => clearTimeout(h); }
+}
+VIEW.home = () => {
+  const fulls = STATIONS.filter((_, c) => full(c)).length, all = STATIONS.reduce((n, _, c) => n + steps(c).length, 0), got = STATIONS.reduce((n, _, c) => n + steps(c).filter(s => did(c, s)).length, 0), nx = upNext();
+  app.innerHTML = `<section class="hero"><div id="scene"></div><div class="wrap"><h1>马原专列</h1><p>边玩边学<br>《马克思主义基本原理》</p></div><button class="snd" id="snd">声音${S.snd ? '开' : '关'}</button></section><div class="wrap">
+  <div class="top"><div class="plate" role="img" aria-label="全程 ${all} 关，已过 ${got} 关"><b>必然王国</b><div class="line" style="--p:${got / all}"><svg viewBox="0 0 178 102">${engine({ solo: 1, dry: 1 })}</svg></div><b>自由王国</b></div>
+  ${nx ? `<button class="pri go" data-go="run:${nx.join(':')}">${got ? '继续开' : '从导论上车'}<small>${STATIONS[nx[0]].no}，${nm(...nx)}</small></button>` : `<button class="pri go" data-go="final">去考模拟卷<small>八章都检过票了，已经开进自由王国</small></button>`}</div>
+  <h2>八个车站，哪站都能直接上</h2><div class="grid">${STATIONS.map((s, c) => `<button class="stn" style="--c:${hue(c)};--bg:${hue(c)}" data-go="station:${c}">${ART[s.art]()}<small>${s.no}</small><span class="t">${s.name}</span><span class="dots" role="img" aria-label="${steps(c).filter(k => did(c, k)).length} / ${steps(c).length} 关">${steps(c).map(k => `<i class="${did(c, k) ? 'on' : ''}"></i>`).join('')}</span>${full(c) ? '<span class="stamp">已检</span>' : ''}</button>`).join('')}</div>
+  <div class="more"><button data-go="wallet">${ICON.learn}<span><span class="t">车票夹</span><small>全部 ${Object.keys(CARD).length} 个概念，可以遮住重点词背</small></span></button><button data-go="lost">${ICON.lost}<span><span class="t">失物招领</span><small>做错的题都在这里，答对就领走</small></span><em>${S.wrong.length ? `${S.wrong.length} 道` : ''}</em></button><button data-go="final">${ICON.quiz}<span><span class="t">模拟卷</span><small>八章混合 20 题，每题 5 分</small></span><em>${S.best.final == null ? '' : `${S.best.final} 分`}</em></button></div>
+  <footer>题目是自编的，按《马克思主义基本原理》（2023 年版）的章节和观点来写，考试以老师划的重点为准。进度存在这台设备的浏览器里。<br><button class="lk" id="wipe">清空进度，从头再来</button></footer></div>`;
+  $('#snd').onclick = e => { S.snd = S.snd ? 0 : 1; save(); e.target.textContent = `声音${S.snd ? '开' : '关'}`; toot(); };
+  $('#wipe').onclick = e => { const b = e.target; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = '再点一次就全部清空'; return; } S.done = {}; S.wrong = []; S.best = {}; save(); show('home'); };
+  sceneRO?.disconnect(); sceneRO = new ResizeObserver(() => drawScene(1 + fulls)); sceneRO.observe($('#scene')); drawScene(1 + fulls);
+  halt = () => sceneRO.disconnect();
+};
+
+/* 车站页 */
+VIEW.station = c => {
+  c = +c; const s = STATIONS[c];
+  const info = { learn: `${s.cards.length} 个概念，一张票一个，先看这个`, play: s.play?.desc, yard: s.yard.map(r => r.title).join('、'), fork: `${s.fork.length} 组最容易混的考点，二选一`, quiz: '抽 8 道考试题，对 6 道过关' };
+  app.innerHTML = `<header style="--c:${hue(c)};--bg:${hue(c)}"><div class="wrap"><div><button class="back" data-go="home">全部车站</button><p style="font-weight:600;margin:0">${s.no}</p><h2>${s.name}</h2><p>${s.lead}</p></div>${ART[s.art]()}</div></header>
+  <div class="wrap"><div class="steps">${steps(c).map(k => `<button data-go="run:${c}:${k}">${ICON[k]}<span><span class="t">${nm(c, k)}</span><small>${info[k]}</small></span>${did(c, k) ? '<em>已检</em>' : '<span></span>'}</button>`).join('')}</div></div>`;
+};
+VIEW.run = a => { const [c, s] = a.split(':'); ({ learn, yard, fork, quiz: check, play: SIM[STATIONS[c].play?.id] })[s](+c); };
+
+/* 领车票 */
+function learn(c) {
+  const L = STATIONS[c].cards, nx = after(c, 'learn');
+  app.innerHTML = bar('领车票', `1 / ${L.length}`, `station:${c}`) + `<div class="wrap stage"><h2>${STATIONS[c].name}</h2><p class="ask">先看懂一句话和例子，考点扫一眼就行，后面几关会反复用到。</p><div class="deck" id="deck" tabindex="0" aria-label="概念车票">${L.map(k => ticket(CARD[k[0]])).join('')}</div><div class="pair"><button class="sec" id="pv">上一张</button><button class="pri" id="nx">下一张</button></div></div>`;
+  const d = $('#deck'), tk = $$('.tk', d); let i = 0;
+  const upd = () => { prog(i, L.length); $('#pv').style.visibility = i ? '' : 'hidden'; $('#nx').textContent = i < L.length - 1 ? '下一张' : `收好，去${nm(...nx)}`; };
+  const to = n => { i = Math.max(0, Math.min(L.length - 1, n)); d.scrollTo({ left: tk[i].offsetLeft - tk[0].offsetLeft, behavior: calm ? 'auto' : 'smooth' }); tick(); upd(); };
+  let tm; d.onscroll = () => { clearTimeout(tm); if (d.isConnected) tm = setTimeout(() => { const n = Math.round(d.scrollLeft / (tk[1].offsetLeft - tk[0].offsetLeft)); if (n !== i) { i = n; upd(); } }, 90); };
+  d.onkeydown = e => { if (e.key === 'ArrowRight') { e.preventDefault(); to(i + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); to(i - 1); } };
+  $('#pv').onclick = () => to(i - 1);
+  $('#nx').onclick = () => { if (i < L.length - 1) return to(i + 1); const was = full(c); S.done[c + 'learn'] = 1; save(); good(); !was && full(c) ? finish(c, 'learn', { got: 0, total: 0, stat: `${L.length} 张车票都收好了`, note: '这一站的概念都看过了。' }) : show('run', nx.join(':')); };
+  halt = () => clearTimeout(tm); upd();
+}
+
+/* 结算 */
+function finish(c, s, { got = 0, total = 0, pass = true, stat, note, again }) {
+  halt?.(); halt = null; const was = full(c); if (pass) S.done[c + s] = 1; save(); const now = !was && full(c), nx = pass ? after(c, s) : null, n = STATIONS.filter((_, j) => full(j)).length;
+  app.className = 'end'; here = { v: 'station', a: String(c) };
+  app.innerHTML = `<div class="wrap stage">${now ? '<div id="scene" style="height:210px;margin:0 -16px"></div>' : ''}<div class="stub" ${now ? 'style="margin-top:14px"' : ''}><header><span>马原专列</span><span>${STATIONS[c].no}</span></header><div class="t">${nm(c, s)}</div><p>${stat || `一次答对 ${got} / ${total}`}</p>${total && total <= 30 ? `<div class="holes">${Array.from({ length: total }, (_, i) => `<i class="${i < got ? 'on' : ''}"></i>`).join('')}</div>` : '<div style="height:44px"></div>'}<div class="seal">${pass ? '已检' : '未过'}</div></div>
+  <div id="say"></div><div class="btns">${nx ? `<button class="pri" data-go="run:${nx.join(':')}">${nx[0] === c ? '' : `${STATIONS[nx[0]].no}，`}${nm(...nx)}</button>` : pass ? '<button class="pri" data-go="final">去考模拟卷</button>' : ''}<button class="${pass ? 'sec' : 'pri'}" data-go="run:${c}:${s}">${pass ? '再来一次' : '再查一次'}</button><button class="sec" data-go="${now ? 'home' : `station:${c}`}">${now ? '看看全车' : '回车站'}</button></div></div>`;
+  const text = now ? (n === STATIONS.length ? '八章全部检完，列车开进自由王国了。' : `这一章全过了，车尾挂上一节新车厢。已经过了 ${n} 站，左右滑能看全车。`) : note || '';
+  $('#say').innerHTML = `<div class="say hi">${pony(pass ? 'happy' : 'oops')}<div><div class="t">${now ? '挂上新车厢' : pass ? '检票通过' : '这次没过'}</div><p>${text}${now && note ? `<br>${note}` : ''}</p></div></div>`;
+  if (now) drawScene(1 + n, 1);
+  pass ? now ? toot() : good() : wrong();
+}
+
+/* 调度场：分类和排序 */
+function yard(c) {
+  const R = STATIONS[c].yard; let i = 0, got = 0, all = 0;
+  const go = () => i < R.length ? (R[i].cats ? sortRound : orderRound)(c, i, R[i], (g, n) => { got += g; all += n; i++; go(); scrollTo(0, 0); }) : finish(c, 'yard', { got, total: all, note: got === all ? '一次都没错，这一章的概念你分得很清楚。' : '分错的已经放进失物招领，隔天再去领一次，记得更牢。' });
+  go();
+}
+const round = (c, j) => STATIONS[c].yard.length > 1 ? `调度场，第 ${j + 1} 轮` : '调度场';
+function sortRound(c, j, r, cb) {
+  const n = r.items.length, seats = r.cats.map(() => 0), need = r.cats.map((_, k) => r.items.filter(x => x[1] === k).length); let Q = mix(r.items.map((_, i) => i)), first = n, out = 0; const slip = new Set(), base = rnd(7);
+  app.innerHTML = bar(round(c, j), '', `station:${c}`) + `<div class="wrap stage"><h2>${r.title}</h2><p class="ask">${r.ask}</p>${r.tip ? `<p class="tip">${r.tip}</p>` : ''}<div class="plat"><div class="who" id="who"></div><div class="bub" id="bub" aria-live="polite"></div></div><div class="cars" id="cars" style="--n:${r.cats.length}">${r.cats.map((t, k) => `<button class="car"><b>${wbr(t)}</b><span>${'<i></i>'.repeat(need[k])}</span></button>`).join('')}</div><div id="say"></div></div>`;
+  const B = $$('.car'), who = $('#who');
+  const next = () => {
+    if (!Q.length) return cb(n - slip.size, n);
+    const x = Q[0], [t, a, why, k] = r.items[x]; prog(out, n); $('#cnt').textContent = `还有 ${Q.length} 位`;
+    who.className = 'who'; who.innerHTML = man(base + x); $('#bub').textContent = t; B.forEach(b => { b.disabled = false; b.classList.remove('yes', 'bad'); });
+    B.forEach((b, i) => b.onclick = () => {
+      B.forEach(z => z.disabled = true); Q.shift(); B[a].classList.add('yes');
+      if (i === a) { good(); $$('i', b)[seats[a]++].classList.add('on'); who.classList.add('in'); out++; $('#cnt').textContent = `还有 ${Q.length} 位`; say('ok', '上对车了', why, Q.length ? '下一位' : '发车', next); }
+      else { wrong(); b.classList.add('bad'); who.classList.add('shake'); slip.add(x); miss(`y${c}-${j}-${x}`); Q.push(x); say('no', `该上“${flat(r.cats[a])}”`, `${why}他待会儿再来一次。`, '下一位', next, k || r.k); }
+    });
+  };
+  next();
+}
+function orderRound(c, j, r, cb) {
+  const n = r.items.length; let i = 0; const slip = new Set();
+  app.innerHTML = bar(round(c, j), '', `station:${c}`) + `<div class="wrap stage"><h2>${r.title}</h2><p class="ask">${r.ask}</p><div class="strip" id="strip"><ol><li aria-hidden="true"><svg viewBox="0 0 178 102" class="still" id="lead"><g transform="translate(176 0) scale(-1 1)">${engine({ solo: 1, dry: 1 })}</g></svg></li></ol></div><div class="pool" id="pool">${mix(r.items.map((_, k) => k)).map(k => `<button data-k="${k}">${esc(r.items[k][0])}</button>`).join('')}</div><div id="say"></div></div>`;
+  const st = $('#strip'); prog(0, n);
+  $('#pool').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return; const k = +b.dataset.k;
+    if (k !== i) { wrong(); slip.add(i); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); $('#say').innerHTML = `<div class="say no" role="status">${pony('oops')}<div><div class="t">还没轮到它</div><p>前面还差${k - i > 1 ? `不止一节` : '一节'}，找更早的那个。</p></div></div>`; return; }
+    good(); $('#say').innerHTML = ''; const li = document.createElement('li'); li.textContent = r.items[k][0]; $('ol', st).append(li); st.scrollTo({ left: 9999, behavior: calm ? 'auto' : 'smooth' }); b.remove(); i++; prog(i, n);
+    if (i === n) { $('#lead').classList.remove('still'); $('#cnt').textContent = '挂好了'; $('#pool').innerHTML = `<div class="panel"><ol class="tl" style="margin:0">${r.items.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol></div>`; toot(); say('ok', slip.size ? '挂好了' : '一次挂对', r.why, '发车', () => cb(n - slip.size, n)); }
+  };
+}
+
+/* 岔路口 */
+function fork(c) {
+  const F = mix(STATIONS[c].fork.map((f, i) => [f, i])), n = F.length; let i = 0, got = 0, raf;
+  const path = d => `<path d="${d}" stroke="#8a4b14" stroke-width="30" stroke-dasharray="6 10"/><path d="${d}" stroke="${V('k')}" stroke-width="17"/><path d="${d}" stroke="${V('sky')}" stroke-width="10"/>`;
+  const L = 'M180 196V128C180 70 88 84 88 0', Rr = 'M180 196V128C180 70 272 84 272 0';
+  const go = () => {
+    if (i >= n) return finish(c, 'fork', { got, total: n, note: got === n ? '全部走对，这些坑你都绕过去了。' : '走错的放进失物招领了。易混点多见几次就分得开。' });
+    const [[q, r, w, why, k], id] = F[i], flip = rnd(2), o = flip ? [w, r] : [r, w];
+    app.innerHTML = bar('岔路口', '', `station:${c}`) + `<div class="wrap stage"><p class="q">${esc(q)}</p><div class="way"><div class="boards">${o.map(t => `<button class="board">${esc(t)}</button>`).join('')}</div><svg viewBox="0 0 360 214" fill="none" aria-hidden="true">${path(L)}${path(Rr)}<path d="M180 196V128" stroke="${V('sky')}" stroke-width="10"/><path id="pl" d="${L}"/><path id="pr" d="${Rr}"/><g id="me" transform="translate(180 182)">${face}</g></svg></div><div id="say"></div></div>`;
+    prog(i, n); const B = $$('.board');
+    B.forEach((b, x) => b.onclick = () => {
+      B.forEach(z => z.disabled = true); tick(); const ok = x === flip, P = $(x ? '#pr' : '#pl'), len = P.getTotalLength(), t0 = performance.now(), me = $('#me');
+      const end = () => { B[flip].classList.add('yes'); if (ok) { got++; good(); } else { b.classList.add('bad'); wrong(); miss(`f${c}-${id}`); } say(ok ? 'ok' : 'no', ok ? '走对了' : '走错道了', why, i < n - 1 ? '下一个岔口' : '进站', () => { i++; go(); scrollTo(0, 0); }, ok ? '' : k); };
+      const mv = t => { const u = Math.min(1, (t - t0) / 620), pt = P.getPointAtLength(14 + (len - 34) * u); me.setAttribute('transform', `translate(${pt.x} ${pt.y})`); u < 1 ? raf = requestAnimationFrame(mv) : end(); };
+      calm ? end() : raf = requestAnimationFrame(mv);
+    });
+  };
+  go(); halt = () => cancelAnimationFrame(raf);
+}
+
+/* 选择题，查票、失物招领、模拟卷共用 */
+function ask(title, back, ids, done, opt = {}) {
+  let i = 0; const right = [], base = rnd(7);
+  const go = () => {
+    if (i >= ids.length) return done(right);
+    const id = ids[i], q = BANK[id], ord = q.fix ? q.o.map((_, x) => x) : mix(q.o.map((_, x) => x)), m = q.t === 'm', pick = new Set();
+    app.className = 'run'; app.innerHTML = bar(title, '', back) + `<div class="wrap stage"><div class="asker"><p class="q"><span class="kind">${m ? '多选' : '单选'}</span>${esc(q.q)}</p>${man(base + i)}</div><div class="panel"><div class="opts" style="margin:0">${ord.map(x => `<button class="opt ${m ? 'm' : ''}" data-x="${x}"${m ? ' aria-pressed="false"' : ''}><i></i><span>${esc(q.o[x])}</span></button>`).join('')}</div>${m ? '<button class="pri" id="cut" style="margin-top:12px" disabled>选好了，剪票</button>' : ''}</div><div id="say"></div></div>`;
+    prog(i, ids.length); const B = $$('.opt');
+    const end = () => {
+      const ok = pick.size === q.a.length && q.a.every(x => pick.has(x)); $('#cut')?.remove();
+      B.forEach(b => { const x = +b.dataset.x; b.disabled = true; b.classList.remove('on'); if (q.a.includes(x)) b.classList.add('yes'); else if (pick.has(x)) b.classList.add('bad'); });
+      right.push(ok); if (ok) { good(); if (opt.claim) { S.wrong = S.wrong.filter(z => z !== id); save(); } } else { wrong(); miss(id); }
+      const lack = m && !ok && [...pick].every(x => q.a.includes(x));
+      say(ok ? 'ok' : 'no', ok ? '答对了' : lack ? '漏选了' : '答错了', esc(q.x), i < ids.length - 1 ? '下一题' : '看结果', () => { i++; go(); scrollTo(0, 0); }, ok ? '' : q.k);
+    };
+    B.forEach(b => b.onclick = e => { e.stopPropagation(); const x = +b.dataset.x; if (!m) { pick.add(x); return end(); } pick.has(x) ? pick.delete(x) : pick.add(x); b.classList.toggle('on', pick.has(x)); b.setAttribute('aria-pressed', pick.has(x)); $('#cut').disabled = !pick.size; tick(); });
+    if (m) $('#cut').onclick = end;
+  };
+  go();
+}
+const pool = (c, t) => mix(STATIONS[c].quiz.map((_, i) => `q${c}-${i}`).filter(id => BANK[id].t === t));
+function check(c) {
+  const ids = [...pool(c, 's').slice(0, 5), ...pool(c, 'm').slice(0, 3)];
+  ask('查票', `station:${c}`, ids, r => { const got = r.filter(Boolean).length, pass = got >= 6; finish(c, 'quiz', { got, total: ids.length, pass, stat: `答对 ${got} / ${ids.length}`, note: pass ? (got === ids.length ? '满分。题是随机抽的，再来一次会碰到新题。' : '错的在失物招领里，考前记得去领。') : `还差 ${6 - got} 道。先去车票夹把这一章过一遍，再来会换一批题。` }); });
+}
+VIEW.lost = () => {
+  const ids = mix(S.wrong).slice(0, 12);
+  if (ids.length) return ask('失物招领', 'home', ids, r => { const got = r.filter(Boolean).length; app.className = 'end'; app.innerHTML = `<div class="wrap stage"><div class="stub"><header><span>失物招领</span><span>错题本</span></header><div class="t">领回 ${got} 件</div><p>这次做了 ${ids.length} 道，柜台上还剩 ${S.wrong.length} 道。</p><div class="holes">${r.map(x => `<i class="${x ? 'on' : ''}"></i>`).join('')}</div><div class="seal">${S.wrong.length ? '待领' : '领清'}</div></div><div class="btns">${S.wrong.length ? '<button class="pri" data-go="lost">接着领</button>' : ''}<button class="${S.wrong.length ? 'sec' : 'pri'}" data-go="home">回到列车</button></div></div>`; }, { claim: 1 });
+  app.className = 'end'; app.innerHTML = bar('失物招领', '', 'home') + `<div class="wrap stage"><div id="say"></div><div class="btns"><button class="pri" data-go="home">回到列车</button></div></div>`;
+  $('#say').innerHTML = `<div class="say hi">${pony('happy')}<div><div class="t">柜台是空的</div><p>调度场、岔路口、查票里做错的题会自动放到这里，答对一次就领走。</p></div></div>`;
+};
+VIEW.final = () => {
+  const pick = STATIONS.map((_, c) => [...mix(STATIONS[c].quiz.map((_, i) => `q${c}-${i}`))]), ids = pick.flatMap(p => p.splice(0, 2)); ids.push(...mix(pick.flat()).slice(0, 4)); ids.sort((a, b) => (BANK[a].t === 'm') - (BANK[b].t === 'm'));
+  ask('模拟卷', 'home', ids, r => {
+    const got = r.filter(Boolean).length, sc = got * 5, by = STATIONS.map((s, c) => { const x = ids.map((id, i) => [BANK[id].c, r[i]]).filter(z => z[0] === c); return [c, x.filter(z => z[1]).length, x.length]; }), low = [...by].sort((a, b) => a[1] / a[2] - b[1] / b[2])[0], best = S.best.final ?? -1; if (sc > best) { S.best.final = sc; save(); }
+    app.className = 'end'; app.innerHTML = `<div class="wrap stage"><div class="stub"><header><span>马原专列</span><span>模拟卷</span></header><div class="t">${sc} 分</div><p>答对 ${got} / 20${best >= 0 ? `，之前最好 ${best} 分` : ''}</p><div style="height:44px"></div><div class="seal">${sc >= 60 ? '已检' : '未过'}</div></div><div class="panel" style="margin-top:14px">${by.map(([c, g, t]) => `<div class="chbar"><span>${STATIONS[c].no}</span><u><i style="width:${g / t * 100}%"></i></u><b>${g} / ${t}</b></div>`).join('')}</div><div class="btns">${low[1] < low[2] ? `<button class="pri" data-go="station:${low[0]}">回炉最弱的${STATIONS[low[0]].no}</button>` : ''}<button class="sec" data-go="final">换一套再考</button><button class="sec" data-go="home">回到列车</button></div></div>`; sc >= 60 ? toot() : wrong();
+  });
+};
+
+/* 车票夹 */
+VIEW.wallet = () => {
+  app.innerHTML = bar('车票夹', `${Object.keys(CARD).length} 张`, 'home') + `<div class="wrap stage"><div class="tools"><input id="find" type="search" placeholder="搜概念，比如：剩余价值" aria-label="搜概念" autocomplete="off"><button class="sw" id="mask" aria-pressed="false"><span>背诵模式：遮住重点词，点一下揭开</span><i></i></button></div><div id="book"></div></div>`;
+  const draw = () => { const w = $('#find').value.trim(); const L = STATIONS.map((s, c) => [s, s.cards.map(k => CARD[k[0]]).filter(d => !w || (d.n + d.a + d.e + d.p).replace(/\*/g, '').includes(w))]).filter(x => x[1].length); $('#book').innerHTML = L.length ? L.map(([s, d]) => `<h2>${s.no}，${s.name}</h2><div class="book">${d.map(x => ticket(x)).join('')}</div>`).join('') : '<p class="q" style="margin-top:20px">没有搜到，换个词试试。</p>'; keys(); };
+  const keys = () => { const on = $('#book').classList.contains('mask'); $$('#book .k').forEach(k => { k.classList.remove('see'); on ? (k.tabIndex = 0, k.setAttribute('role', 'button')) : (k.removeAttribute('tabindex'), k.removeAttribute('role')); }); };
+  $('#find').oninput = draw; $('#mask').onclick = e => { const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); $('#book').classList.toggle('mask', on); keys(); }; draw();
+};
+
+/* 机关一：烧锅炉。量变、质变、度 */
+SIM.boiler = c => {
+  let T = 20, p = 55, dist = 0, ph = 0, fire = 0, boost = 0, t = 0, last = 0, raf, sec = 0;
+  const cut = `<path d="M62 38H120V63H62Z" fill="${V('w')}"/><path d="M62 45H120V63H62Z" fill="#6ec5cf"/><g id="bub">${[68, 76, 85, 93, 102, 110, 116].map((x, i) => `<circle cx="${x}" cy="${60 - i % 3 * 5}" r="${1.4 + i % 3 * .5}" fill="#fff" opacity="0"/>`).join('')}</g><path d="M62 38H120V63H62Z" fill="none" stroke="${V('y')}" stroke-width="2"/><g id="fl" style="transform-box:fill-box;transform-origin:50% 100%"><path d="M46 68C43 58 49 57 50 50C55 55 59 60 57 68Z" fill="#ff7a1a"/><path d="M49 68C48 62 51 61 52 57C55 61 56 64 54 68Z" fill="#ffd34d"/></g>`;
+  app.innerHTML = bar('烧锅炉', '量变质变', `station:${c}`) + `<div class="wrap stage"><p class="ask" id="ask">先把锅炉里的水烧开，火车才走得动。</p><div class="box" style="background:var(--soft)"><svg viewBox="0 -34 360 238" id="bl" class="still"><path d="M0 190H360V204H0Z" fill="${V('deep')}"/><g class="slp"><path d="M0 196H400" stroke="${V('k')}" stroke-width="8" stroke-dasharray="11 11"/></g><path d="M0 190H360" stroke="${V('k')}" stroke-width="5"/><g transform="translate(34 16) scale(1.74)">${engine({ solo: 1, cut })}</g></svg></div>
+  <div id="a"><div class="two"><div><small>量（温度）</small><b id="qn">20℃</b></div><div><small>质（状态）</small><b id="ql">是水</b></div></div><div class="gauge"><div class="z" style="left:0;width:83.300%;opacity:.28"></div><div class="pt" id="pt"></div><span style="left:4%">0℃</span><span style="left:41%">这一段里，水还是水</span><span style="left:83.300%">100℃</span></div></div>
+  <p class="note" id="nt" aria-live="polite">点按钮添煤。看看左边的数在变，右边变没变。</p><div class="pair" id="ps" style="grid-template-columns:1fr"><button class="big" id="coal">添一锹煤</button></div><div id="say"></div></div>`;
+  const nt = $('#nt'), pt = $('#pt'), svg = $('#bl'), rate = v => svg.getAnimations?.({ subtree: true }).forEach(a => a.playbackRate = v);
+  const bub = () => { const v = Math.max(0, (T - 45) / 55); $$('#bub circle').forEach((b, i) => { b.setAttribute('opacity', v > i / 9 ? .95 : 0); b.setAttribute('cy', 60 - (t * (16 + i * 4) * v + i * 7) % 15); }); };
+  const coal = () => { tick(); fire = 1; if (ph === 0) T += 7 + Math.random() * 3; else boost += 10; };
+  const boil = () => {
+    ph = 1; T = 100; svg.classList.remove('still'); rate(.7); $('#qn').textContent = '100℃'; $('#ql').textContent = '变成汽'; pt.style.left = '83.3%'; $('#ps').innerHTML = ''; toot(); nt.textContent = '开了！水变成汽，火车动了。这一下就是质变。';
+    $('#say').innerHTML = `<div class="panel" style="margin-top:12px"><p class="q">有人说：“只有最后一锹煤有用，前面的都白添了。”对吗？</p><div class="opts">${mix([[1, '不对，没有前面那些，就没有最后这一下'], [0, '对，水就是最后一锹烧开的']]).map(([v, s]) => `<button class="opt" data-v="${v}"><i></i><span>${s}</span></button>`).join('')}</div></div>`;
+    $$('.opt').forEach(b => b.onclick = () => { const ok = b.dataset.v === '1'; ok ? good() : wrong(); say(ok ? 'ok' : 'no', ok ? '说得对' : '再想想', '每一锹都算数。量变是质变的必要准备，质变是量变的必然结果。', '接着开', drive, ok ? '' : '1g'); });
+    $('#say').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+  };
+  const drive = () => {
+    ph = 2; t = 0; p = 55; $('#ask').textContent = '前面是山路。把汽压守在绿色那一段，一直开到站。';
+    $('#a').innerHTML = `<div class="gauge"><div class="z" style="left:36%;width:36%"></div><div class="pt" id="pt" style="left:55%"></div><span style="left:14%">汽不够</span><span style="left:54%">度</span><span style="left:88%">要炸了</span></div><small style="font-weight:600;font-size:15px">离下一站</small><div class="road"><i id="rd" style="width:0"></i></div>`;
+    nt.style.marginTop = '10px'; nt.textContent = '低了添煤，高了放汽。绿色这一段，就是“度”。'; $('#ps').style.gridTemplateColumns = ''; $('#ps').innerHTML = '<button class="big" id="coal">添煤</button><button class="big b" id="vent">放汽</button>'; $('#coal').onclick = coal; $('#vent').onclick = () => { tick(); boost -= 10; }; $('#app .stage').scrollIntoView({ block: 'start' }); scrollTo(0, 0);
+  };
+  const loop = now => {
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; t += dt; fire = Math.max(.25, fire - dt * 1.2); $('#fl').style.transform = `scale(${.8 + fire * .35},${.6 + fire * .7 + Math.sin(t * 14) * .07})`; bub();
+    if (ph === 0) {
+      T = Math.max(20, T - dt * 1.1); $('#qn').textContent = `${Math.min(99, Math.round(T))}℃`; pt.style.left = `${T / 1.2}%`;
+      if (T >= 100) boil(); else if (T > 78) { nt.textContent = '快到了。这时候停手，水永远开不了。'; $('#ql').textContent = '还是水'; } else if (T > 48) { nt.textContent = '热了不少，可它还是水。量在变，质没有变。'; $('#ql').textContent = '还是水'; }
+    }
+    if (ph === 2) {
+      const k = Math.min(Math.abs(boost), dt * 24) * Math.sign(boost); boost -= k; p += k - (t < 1.5 ? 0 : (4.5 + 10 * Math.sin(t * .85)) * dt); sec += dt; const ok = p >= 36 && p <= 72; $('#pt').style.left = `${Math.max(1, Math.min(99, p))}%`; rate(ok ? 1.5 : .4);
+      if (ok) { dist += dt * 5.6; nt.textContent = '在度里面，跑得稳。'; } else nt.textContent = p < 36 ? '汽压不够，火车没劲了。添煤。' : '快超过度了，再高就要炸。放汽。';
+      if (p >= 98) { p = 55; boost = 0; dist = Math.max(0, dist - 12); wrong(); nt.textContent = '过了度，安全阀炸开，倒退了一段。'; } if (p < 3) p = 3;
+      $('#rd').style.width = `${Math.min(100, dist)}%`;
+      if (dist >= 100) return finish(c, 'play', { stat: `守住了度，开了 ${Math.round(sec)} 秒到站`, note: '你刚才用了两条：量变攒够了引起质变；想让事物保持原来的样子，就把量守在“度”里，这叫适度原则。' });
+    }
+    raf = requestAnimationFrame(loop);
+  };
+  $('#coal').onclick = coal; raf = requestAnimationFrame(loop); halt = () => cancelAnimationFrame(raf);
+};
+
+/* 机关二：扳道岔。实践、认识、再实践、再认识 */
+SIM.points = c => {
+  const F = [['牌子形状', ['圆牌', '方牌']], ['灯的颜色', ['红灯', '白灯']], ['旗子数量', ['单数面旗', '双数面旗']]], D = ['左', '右'], base = [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]];
+  const val = (s, f) => f < 2 ? s[f] : s[2] % 2 ? 0 : 1, deckOf = () => mix(base).map(([a, b, q]) => [a, b, q ? 2 + 2 * rnd(2) : 1 + 2 * rnd(2)]), txt = s => `${F[0][1][s[0]]}，${F[1][1][s[1]]}，${s[2]} 面旗`;
+  let night = 0, rule = [rnd(3), rnd(2)], old, log = [], deck = [], cur, mine = [-1, -1], alive = 1; const timers = new Set(), later = (f, ms) => { const h = setTimeout(() => { timers.delete(h); alive && f(); }, ms); timers.add(h); };
+  const truth = s => val(s, rule[0]) ^ rule[1];
+  const post = s => `<svg viewBox="0 0 128 150" aria-hidden="true"><path d="M64 150V20" stroke="#9c5a22" stroke-width="9"/>${s[0] ? `<path d="M30 8H98V76H30Z" fill="${V('w')}" stroke="#1d1a17" stroke-width="5"/>` : `<circle cx="64" cy="42" r="36" fill="${V('w')}" stroke="#1d1a17" stroke-width="5"/>`}<circle cx="64" cy="42" r="17" fill="${s[1] ? '#fff' : '#e2371f'}" stroke="#1d1a17" stroke-width="5"/>${Array.from({ length: s[2] }, (_, i) => `<path d="M${i % 2 ? 60 : 68} ${88 + (i >> 1) * 26}l${i % 2 ? -34 : 34} 9l${i % 2 ? 34 : -34} 9Z" fill="#ffc726" stroke="#1d1a17" stroke-width="3"/>`).join('')}</svg>`;
+  const way = 'M88 84V54L26 12M88 54L150 12', sw = `<svg class="sw2" viewBox="0 0 176 86" aria-hidden="true"><path d="${way}" fill="none" stroke="#9c5a22" stroke-width="17" stroke-dasharray="4 7"/><path d="${way}" fill="none" stroke="currentColor" stroke-width="9.500"/><path d="${way}" fill="none" stroke="var(--g)" stroke-width="4.500"/><path id="x0" d="M10 2L30 22M30 2L10 22" stroke="var(--no)" stroke-width="6" opacity="0"/><path id="x1" d="M146 2L166 22M166 2L146 22" stroke="var(--no)" stroke-width="6" opacity="0"/><g id="tk" style="transform:translate(88px,70px)"><g transform="scale(.55)">${face}</g></g></svg>`;
+  const logs = (bad = -1) => `<p class="lt">试车记录</p><ol class="log">${log.map(([s, d], i) => `<li class="${i === bad ? 'bad' : ''}"><i class="${s[0] ? '' : 'c'}" style="--fill:${s[1] ? '#fff' : '#e2371f'}"></i>${s[2]} 面旗<b>走${D[d]}</b></li>`).join('') || '<li style="grid-column:1/-1">还没有记录，先开一趟试试。</li>'}</ol>`;
+  const page = (cnt, head, body) => { app.innerHTML = bar('扳道岔', cnt, `station:${c}`) + `<div class="wrap stage"><p class="ask">${head}</p>${body}<div id="say"></div></div>`; };
+  const sig = (s, msg = '') => `<div class="box ${night ? 'dark' : ''}"><div class="sig">${post(s)}<div><p class="lab">${txt(s)}</p>${sw}<p class="note" id="nt" aria-live="polite">${msg}</p></div></div></div>`;
+  const run = (d, ok) => { const k = $('#tk'), at = (x, y) => k.style.transform = `translate(${x}px,${y}px)`; at(88, 52); later(() => { at(d ? 146 : 30, 15); if (!ok) $('#x' + d).style.opacity = 1; }, 150); };
+  const draw = () => { if (!deck.length) deck = deckOf(); return deck.shift(); };
+  const practice = msg => {
+    cur = draw(); page(night ? '夜里' : '白天', '信号牌决定该走哪边，可是没人告诉你规律。先开几趟，看看记录。', sig(cur, msg || '往哪边开？') + `<div class="pair" style="margin-top:12px"><button class="big" data-d="0">走左道</button><button class="big b" data-d="1">走右道</button></div>${logs()}<button class="pri" id="sum" style="margin-top:14px" ${log.length < 3 ? 'disabled' : ''}>${log.length < 3 ? `再开 ${3 - log.length} 趟，才好总结` : '我看出规律了'}</button>`);
+    $$('[data-d]').forEach(b => b.onclick = () => { const d = +b.dataset.d, r = truth(cur); $$('[data-d]').forEach(z => z.disabled = true); $('#sum').disabled = true; log.push([cur, r]); run(d, d === r); d === r ? good() : wrong(); $('#nt').textContent = d === r ? '通了。' : `撞上车挡，该走${D[r]}道。`; later(() => practice(), 1050); });
+    $('#sum').onclick = () => think();
+  };
+  const think = (msg = '规律是什么？先选看哪一样，再选怎么走。', bad = -1) => {
+    page('总结规律', '把零散的记录变成一条规律，这是从感性认识到理性认识。', `<div class="panel" style="margin-top:12px"><p style="font-weight:600">${msg}</p><div class="chips" id="cf">${F.map(([n], i) => `<button data-i="${i}">${n}</button>`).join('')}</div><div class="chips" id="cm"></div></div>${logs(bad)}<div class="pair" style="margin-top:14px"><button class="sec" id="bk">再开几趟</button><button class="pri" id="dr" disabled>照这条开</button></div>`);
+    const upd = () => { $$('#cf button').forEach((b, i) => b.classList.toggle('on', i === mine[0])); $('#cm').innerHTML = mine[0] < 0 ? '' : [0, 1].map(k => `<button data-k="${k}" class="${mine[1] === k ? 'on' : ''}">${F[mine[0]][1][k]}走左<br>${F[mine[0]][1][1 - k]}走右</button>`).join(''); $('#dr').disabled = mine[1] < 0; };
+    $('#cf').onclick = e => { const b = e.target.closest('button'); if (b) { tick(); mine = [+b.dataset.i, -1]; upd(); } }; $('#cm').onclick = e => { const b = e.target.closest('button'); if (b) { tick(); mine[1] = +b.dataset.k; upd(); } };
+    $('#bk').onclick = () => practice(); $('#dr').onclick = () => { const x = log.findIndex(([s, d]) => (val(s, mine[0]) ^ mine[1]) !== d); if (x >= 0) { wrong(); return think(`和第 ${x + 1} 条记录对不上。认识要符合实际，再看看。`, x); } test([...mine], win); };
+    mine = [-1, -1]; upd();
+  };
+  const test = (r, ok, L = deckOf()) => {
+    let i = 0; const step = () => {
+      if (i >= L.length) return ok(); const s = L[i], d = val(s, r[0]) ^ r[1], hit = d === truth(s);
+      page(`第 ${i + 1} 个岔口`, '照自己总结的规律开车，这是回到实践，看它经不经得起检验。', sig(s, `按规律走${D[d]}道……`)); later(() => run(d, hit), 250);
+      later(() => { hit ? good() : wrong(); if (hit) { $('#nt').textContent = '通了。'; i++; later(step, 520); } else { log.push([s, truth(s)]); $('#nt').textContent = `撞上车挡，该走${D[truth(s)]}道。`; ok.fail ? ok.fail() : say('no', '实践说它不对', `开到第 ${i + 1} 个岔口就撞了。认识错了不要紧，回去再实践、再总结。`, '再开几趟', () => practice()); } }, 720);
+    }; step();
+  };
+  const win = () => {
+    if (!night) return say('ok', '四个岔口全通', '规律从实践里来，又回到实践受检验。认识的两次飞跃，你刚刚走了一遍。', '继续往前开', () => { night = 1; old = rule; do rule = [rnd(3), rnd(2)]; while (rule[0] === old[0]); const L = deckOf().sort((a, b) => ((val(a, old[0]) ^ old[1]) === truth(a)) - ((val(b, old[0]) ^ old[1]) === truth(b))); const f = () => {}; f.fail = () => { log = []; deck = []; say('no', '老规律不灵了', '进了隧道，条件变了。真理都有适用的条件和范围，超出范围，对的也会变成错的。', '重新试车', () => practice()); }; test(old, f, L); });
+    finish(c, 'play', { stat: '白天和夜里的规律都找到了', note: '试车是实践，记录是感性认识，总结规律是第一次飞跃，照着开车是第二次飞跃。天黑后老规律失灵，说明真理有条件，认识要跟着实践往前走。' });
+  };
+  halt = () => { alive = 0; timers.forEach(clearTimeout); }; practice();
+};
+
+/* 机关三：换挡。生产关系要适合生产力 */
+SIM.gear = c => {
+  const G = [['原始社会', '石器，一起干活，平均分配'], ['奴隶社会', '金属工具，奴隶主占有生产资料和奴隶'], ['封建社会', '铁器牛耕，地主占有土地'], ['资本主义社会', '机器大工业，资本家雇佣工人'], ['社会主义社会', '社会化大生产，生产资料公有']], top = [21, 41, 61, 81, 101], lap = 7;
+  let P = 2, s = 0, sec = 0, on = 0, raf, last = 0, st = '';
+  app.innerHTML = bar('换挡', '生产力和生产关系', `station:${c}`) + `<div class="wrap stage"><p class="ask">车速是生产力，自己会涨。挡位是生产关系，由你来换。指针走到斜纹那一段，就是该换的时候。</p><div class="box" style="background:var(--sky)" id="sc"></div><div class="gauge"><div class="z" id="z1"></div><div class="z h" id="z2"></div><div class="pt" id="pt"></div><span style="left:50%">生产力水平</span></div><div class="two" style="grid-template-columns:1fr"><div><small>现在的生产关系</small><b id="gn"></b><span id="gd" style="font-size:15px"></span></div></div><p class="note" id="nt" aria-live="polite" style="margin-top:12px">准备好了就发车。</p><button class="big" id="bt">发车</button></div>`;
+  const el = $('#sc'); el.innerHTML = scene(Math.max(300, el.clientWidth), 178, 1, 'still'); const svg = $('svg', el), rate = v => svg.getAnimations?.({ subtree: true }).forEach(a => a.playbackRate = v);
+  const zone = () => { const lo = s ? top[s - 1] - lap : 0, hi = Math.min(100, top[s]); $('#z1').style.cssText = `left:${lo}%;width:${hi - lo - (s < 4 ? lap : 0)}%`; $('#z2').style.cssText = s < 4 ? `left:${hi - lap}%;width:${lap}%` : 'width:0'; $('#gn').textContent = G[s][0]; $('#gd').textContent = G[s][1]; $('#bt').textContent = s < 4 ? `变革，换到${G[s + 1][0]}` : '已经是最后一挡'; $('#bt').disabled = s === 4; };
+  const loop = now => {
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; sec += dt; const lo = s ? top[s - 1] - lap : 0, f = P < lo ? 'early' : P > top[s] ? 'late' : 'ok'; P += dt * (f === 'ok' ? 5.2 : f === 'late' ? .35 : .9); $('#pt').style.left = `${Math.min(100, P)}%`;
+    if (f !== st) { st = f; rate(f === 'ok' ? 1.6 : .3); $('#nt').textContent = f === 'ok' ? '适合。生产力发展得很快。' : f === 'late' ? '落后了。生产力长大了，旧的生产关系成了束缚，车跑不动。' : '超前了。生产力还撑不起它，车也跑不动，只能等。'; if (f === 'late') wrong(); }
+    if (P >= 100) { const t = Math.round(sec * 10) / 10, b = S.best.gear; if (!b || t < b) S.best.gear = t; return finish(c, 'play', { stat: `用时 ${t} 秒${b ? `，最好 ${Math.min(b, t)} 秒` : ''}`, note: '生产力决定生产关系。适合就促进，落后会阻碍，超前也会阻碍。五个挡位是总的趋势，具体国家可以跳过某一挡，这叫多样性。' }); }
+    raf = requestAnimationFrame(loop);
+  };
+  $('#gn').textContent = G[0][0]; $('#gd').textContent = G[0][1]; zone(); $('#bt').textContent = '发车'; $('#bt').disabled = false;
+  $('#bt').onclick = () => { if (!on) { on = 1; svg.classList.remove('still'); zone(); toot(); raf = requestAnimationFrame(loop); return; } if (s < 4) { tick(); s++; zone(); st = ''; } };
+  halt = () => cancelAnimationFrame(raf);
+};
+
+/* 机关四：开工厂。剩余价值率 */
+SIM.mill = c => {
+  const T = [
+    { q: '工作日 8 小时，工人用前 4 小时挣出自己的工资。剩余价值率是多少？', o: ['100%', '50%', '200%'], x: '剩余劳动 4 小时，除以必要劳动 4 小时，等于 100%。' },
+    { q: '不许动劳动生产率，把剩余价值率调到 200%。', lock: 'pr', goal: 200, x: '工作日拉到 12 小时，剩余劳动变成 8 小时。靠延长工作日多得的，叫绝对剩余价值。提高劳动强度也算这一种。' },
+    { q: '工人争取到了 8 小时工作制，工作日不许动。把剩余价值率调到 300%。', lock: 'day', goal: 300, reset: 1, x: '全社会劳动生产率翻倍，生活用品便宜了，必要劳动缩到 2 小时，剩余劳动就有 6 小时。这叫相对剩余价值。' },
+    { q: '做一件衣服，同行都要 4 小时。只有你家用了新机器，3 小时就做完，卖价和同行一样。多赚的这份叫？', pic: 'solo', o: ['超额剩余价值', '绝对剩余价值', '相对剩余价值'], x: '你家的个别价值低于社会价值，差额归你。等同行都换上新机器，这份差额就没了，全社会的必要劳动时间也跟着缩短。' },
+    { q: '机器和原料花了 80 万，工资花了 20 万，得到剩余价值 20 万。看剥削程度，该用哪个数？', pic: 'cvm', o: ['100%，也就是 20÷20', '20%，也就是 20÷100', '25%，也就是 20÷80'], x: '剩余价值率只和工资比，是 100%。利润率和全部预付资本比，只有 20%，看上去就没那么刺眼了。' }];
+  let i = 0, day = 8, pr = 1, got = 0; const need = () => 4 / pr, m = () => Math.round((day - need()) / need() * 100);
+  const bars = L => `<div style="display:grid;gap:8px;margin-top:10px">${L.map(([n, s]) => `<div><small style="font-size:15px;font-weight:600">${n}</small><div class="day" style="height:40px;margin-top:2px">${s.map(([w, col, t]) => `<i style="flex:${w};background:${col};display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px;color:${col.includes('red') ? '#fff' : '#1d1a17'}">${t}</i>`).join('')}</div></div>`).join('')}</div>`;
+  const go = () => {
+    if (i >= T.length) return finish(c, 'play', { got, total: T.length, stat: `五道工序，一次做对 ${got} 道`, note: '记住公式 m′＝m÷v。工作日变长是绝对，必要劳动变短是相对，一家领先是超额。' });
+    const k = T[i]; if (k.reset) { day = 8; pr = 1; } let slip = 0;
+    app.innerHTML = bar('开工厂', '', `station:${c}`) + `<div class="wrap stage"><div class="asker"><p class="q">${k.q}</p>${man(i % 2 ? 5 : 0)}</div><div class="panel"><div id="fac"></div>${k.o ? `<div class="opts">${mix(k.o.map((o, x) => [o, x])).map(([o, x]) => `<button class="opt" data-x="${x}"><i></i><span>${o}</span></button>`).join('')}</div>` : ''}</div><div id="say"></div></div>`; prog(i, T.length);
+    const ok = () => { if (!slip) got++; good(); say('ok', k.goal ? `${k.goal}%，做到了` : '算对了', k.x, i < T.length - 1 ? '下一道工序' : '收工', () => { i++; go(); scrollTo(0, 0); }); };
+    const fac = () => {
+      if (k.pic) { $('#fac').innerHTML = k.pic === 'solo' ? bars([['同行，一件 4 小时', [[4, V('y'), '4 小时']]], ['你家，一件 3 小时，按 4 小时卖', [[3, V('y'), '3 小时'], [1, V('red'), '多赚']]]]) : bars([['预付资本 100 万，加上剩余价值', [[80, V('soft'), 'c 80 万'], [22, V('y'), 'v 20'], [22, V('red'), 'm 20']]]]); return; }
+      const n = need(), s = day - n; $('#fac').innerHTML = `<small style="font-size:15px;font-weight:600">一个工作日，${day} 小时</small><div class="day" style="margin-top:2px">${Array.from({ length: day }, (_, h) => `<i class="${h >= n ? 's' : ''}"></i>`).join('')}</div><div class="key"><span style="--c:${V('y')}">必要劳动 ${n} 小时</span><span style="--c:${V('red')}">剩余劳动 ${s} 小时</span></div><p class="eq">剩余价值率 m′＝剩余劳动÷必要劳动<br>${s}÷${n}＝<b>${k.o && !$('.opt.yes') ? '？' : `${m()}%`}</b></p>${k.goal ? `<div class="stp"><span>工作日长度</span><button data-a="day" data-d="-1" aria-label="缩短工作日" ${k.lock === 'day' || day <= 6 ? 'disabled' : ''}>－</button><b>${day} 小时${k.lock === 'day' ? '<small>锁住</small>' : ''}</b><button data-a="day" data-d="1" aria-label="延长工作日" ${k.lock === 'day' || day >= 14 ? 'disabled' : ''}>＋</button></div><div class="stp"><span>全社会劳动生产率</span><button data-a="pr" data-d="-1" aria-label="降低劳动生产率" ${k.lock === 'pr' || pr <= 1 ? 'disabled' : ''}>－</button><b>${pr} 倍${k.lock === 'pr' ? '<small>锁住</small>' : ''}</b><button data-a="pr" data-d="1" aria-label="提高劳动生产率" ${k.lock === 'pr' || pr >= 4 ? 'disabled' : ''}>＋</button></div>${day > 12 ? '<p class="tip">再拉长，工人就撑不住了。工作日有生理界限，工人也会反抗。</p>' : ''}` : ''}`;
+      $$('[data-a]').forEach(b => b.onclick = () => { tick(); if (b.dataset.a === 'day') day += +b.dataset.d; else pr = +b.dataset.d > 0 ? pr * 2 : pr / 2; fac(); if (m() === k.goal) { $$('.stp button').forEach(z => z.disabled = true); ok(); } });
+    };
+    fac();
+    $$('.opt').forEach(b => b.onclick = () => { const x = +b.dataset.x; if (x) { slip = 1; wrong(); b.classList.add('bad'); b.disabled = true; return; } $$('.opt').forEach(z => z.disabled = true); b.classList.add('yes'); fac(); ok(); });
+  };
+  go();
+};
+
+/* 机关五：大鱼吃小鱼。从自由竞争到垄断 */
+SIM.merge = c => {
+  const N = [['小作坊', '小作坊', '自由竞争开始。小作坊很多，谁也控制不了市场。'], ['工厂', '工厂', '竞争里，大一点的吞掉了小的。'], ['大工厂', '大工厂', '生产集中：越来越多的生产，落到少数大企业手里。'], ['股份公司', '股份<br>公司', '资本集中：靠兼并和股份制，资本一下子变大。'], ['垄断组织', '垄断<br>组织', '几家大企业联合起来控制产量和价格，垄断形成了。'], ['金融资本', '金融<br>资本', '工业垄断资本和银行垄断资本融合，成了金融资本。'], ['金融寡头', '金融<br>寡头', '少数人掌握金融资本。经济上靠参与制，政治上靠个人联合。']];
+  const col = [['#fff6dc', '#1d1a17'], ['#ffd970', '#1d1a17'], ['#ffb02e', '#1d1a17'], ['#f07f1f', '#1d1a17'], ['#d3301c', '#fff'], ['#14664a', '#fff'], ['#ffcb42', '#a3200c']];
+  let L = [], uid = 0, top = 0, lock = 0, moves = 0; const el = new Map(), timers = new Set(), later = (f, ms) => { const h = setTimeout(() => { timers.delete(h); f(); }, ms); timers.add(h); };
+  app.innerHTML = bar('大鱼吃小鱼', `目标：${N[6][0]}`, `station:${c}`) + `<div class="wrap stage"><p class="ask">滑动棋盘，两块一样的撞在一起，就合成更大的一家。</p><div class="ladder" id="ld">${N.map(() => '<i></i>').join('')}</div><div class="brd" id="bd" tabindex="0" aria-label="合并棋盘，用方向键移动">${Array.from({ length: 16 }, (_, i) => `<div class="cell" style="left:calc(6px + (100% - 12px)/4*${i % 4});top:calc(6px + (100% - 12px)/4*${i >> 2})"></div>`).join('')}</div><div class="pad">${['左', '上', '下', '右'].map(d => `<button data-m="${d}">${d}</button>`).join('')}</div><div class="two" style="grid-template-columns:1fr"><div><b id="nn" style="font-size:25px"></b><p class="note" id="nt" aria-live="polite"></p></div></div></div>`;
+  const bd = $('#bd'), at = (r, k) => L.find(t => t.r === r && t.c === k);
+  const put = t => { let d = el.get(t.id); if (!d) { d = document.createElement('div'); d.className = 'tile new'; d.innerHTML = '<b></b>'; bd.append(d); el.set(t.id, d); } d.style.left = `calc(6px + (100% - 12px)/4*${t.c})`; d.style.top = `calc(6px + (100% - 12px)/4*${t.r})`; const b = d.firstChild; b.innerHTML = N[t.l][1]; b.style.setProperty('--b', col[t.l][0]); b.style.setProperty('--f', col[t.l][1]); };
+  const tell = l => { if (l < top) return; top = l; $('#nn').textContent = N[l][0]; $('#nt').textContent = N[l][2]; $$('#ld i').forEach((x, i) => x.classList.toggle('on', i <= l)); };
+  const spawn = () => { const free = []; for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) if (!at(r, k)) free.push([r, k]); if (!free.length) return; const [r, k] = free[rnd(free.length)], t = { id: ++uid, r, c: k, l: Math.random() < .2 ? 1 : 0 }; L.push(t); put(t); };
+  const stuck = () => L.length === 16 && !L.some(t => [[0, 1], [1, 0]].some(([a, b]) => at(t.r + a, t.c + b)?.l === t.l));
+  const move = d => {
+    if (lock) return; const v = '左右'.includes(d), rev = '右下'.includes(d); let hit = 0, big = -1; const gone = [];
+    for (let a = 0; a < 4; a++) { const row = L.filter(t => (v ? t.r : t.c) === a).sort((x, y) => (v ? x.c - y.c : x.r - y.r) * (rev ? -1 : 1)); let p = 0, prev = null; for (const t of row) { let q = p; if (prev && prev.l === t.l && !prev.m) { q = p - 1; prev.m = 1; prev.up = 1; gone.push(t); } else { prev = t; p++; } const z = rev ? 3 - q : q, o = v ? t.c : t.r; if (o !== z || gone.includes(t)) hit = 1; v ? t.c = z : t.r = z; } }
+    if (!hit) return; lock = 1; moves++; tick(); L.forEach(put);
+    later(() => { gone.forEach(t => { el.get(t.id).remove(); el.delete(t.id); }); L = L.filter(t => !gone.includes(t)); L.forEach(t => { if (t.up) { t.l++; big = Math.max(big, t.l); put(t); const e = el.get(t.id); e.className = 'tile'; void e.offsetWidth; e.classList.add('pop'); } t.m = t.up = 0; });
+      if (big > top) good(); if (big >= 0) tell(Math.max(top, big));
+      if (big >= 6) { toot(); return later(() => finish(c, 'play', { stat: `${moves} 步，从小作坊走到金融寡头`, note: '竞争引起集中，集中到一定程度走向垄断。垄断以后竞争还在，而且更激烈，价值规律也照样起作用。' }), 1300); }
+      spawn(); lock = 0;
+      if (stuck()) { lock = 1; wrong(); $('#nn').textContent = '经济危机'; $('#nt').textContent = '棋盘堵死了。小作坊和小工厂成批倒闭，剩下的大企业反而更集中。'; later(() => { const low = Math.min(...L.map(t => t.l)), cut = Math.max(1, low); L.filter(t => t.l <= cut).forEach(t => { el.get(t.id).remove(); el.delete(t.id); }); L = L.filter(t => t.l > cut); if (!L.length) { spawn(); spawn(); } lock = 0; }, 1200); }
+    }, calm ? 0 : 130);
+  };
+  spawn(); spawn(); tell(0); let sx, sy; bd.onpointerdown = e => { sx = e.clientX; sy = e.clientY; bd.setPointerCapture(e.pointerId); }; bd.onpointerup = e => { const x = e.clientX - sx, y = e.clientY - sy; if (Math.max(Math.abs(x), Math.abs(y)) > 22) move(Math.abs(x) > Math.abs(y) ? x > 0 ? '右' : '左' : y > 0 ? '下' : '上'); };
+  $$('[data-m]').forEach(b => b.onclick = () => move(b.dataset.m)); const key = e => { const d = { ArrowLeft: '左', ArrowRight: '右', ArrowUp: '上', ArrowDown: '下' }[e.key]; if (d) { e.preventDefault(); move(d); } }; addEventListener('keydown', key);
+  halt = () => { removeEventListener('keydown', key); timers.forEach(clearTimeout); };
+};
+
+/* 更新版本后回到原来的页面 */
+const boot = d => show(d?.v && VIEW[d.v] ? d.v : 'home', d?.a || '');
+self.claude?.hot?.snapshot?.(() => here);
+self.claude?.hot?.ready ? self.claude.hot.ready(boot) : boot(self.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
